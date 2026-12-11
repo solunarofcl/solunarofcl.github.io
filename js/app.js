@@ -1,11 +1,8 @@
 (() => {
-  const CDN_THEMES_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/";
-  const CDN_CORE_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@main/theme/";
-  const CDN_ADDONS_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Addons@main/";
+  const CDN_THEMES_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@v2/";
+  const CDN_CORE_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@v2/theme/";
+  const CDN_ADDONS_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Addons@v2/";
   const ASSETS_IMG_BASE = "https://raw.githubusercontent.com/solunarofcl/Assets/main/images/";
-
-  const DEFAULT_HOME_ICON =
-    'url("data:image/svg+xml,%3Csvg%20fill%3D%22%23FFFFFF%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M19.3529746%2C6.6495336%20C19.3529746%2C6.6495336%2021.7924662%2C11.032553%2021.7924662%2C16.4386778%20C21.7924662%2C16.4386778%2020.3621857%2C18.8861333%2016.6198358%2C19%20C16.6198358%2C19%2016.0157664%2C18.2739306%2015.5092969%2C17.6373278%20C17.7346108%2C17.0185167%2018.5728524%2C15.6375445%2018.5728524%2C15.6375445%20C17.8725385%2C16.0926723%2017.2128913%2C16.4095334%2016.6186497%2C16.6343862%20C15.7732914%2C16.9825945%2014.9499608%2C17.2169361%2014.1559442%2C17.3623195%20C12.5348692%2C17.6612195%2011.0420637%2C17.5885278%209.76496094%2C17.353%20C8.80200819%2C17.1749139%207.96241098%2C16.90465%207.27836377%2C16.6304889%20C6.88965823%2C16.4829028%206.47248601%2C16.2926167%206.03362491%2C16.0521751%20C5.97804714%2C16.0221834%205.92518047%2C15.9937167%205.87638047%2C15.9660973%20C5.85079436%2C15.951864%205.82639436%2C15.9389862%205.80199436%2C15.9240751%20C5.49970548%2C15.7519195%205.33466659%2C15.6375445%205.33466659%2C15.6375445%20C5.33466659%2C15.6375445%206.14884713%2C16.9797139%208.30350264%2C17.6117417%20C7.79296654%2C18.2537667%207.17279989%2C19%207.17279989%2C19%20C3.43044997%2C18.8861333%202%2C16.4386778%202%2C16.4386778%20C2%2C11.032553%204.43813606%2C6.6495336%204.43813606%2C6.6495336%20C6.87881378%2C4.8285142%209.19088318%2C4.88612531%209.19088318%2C4.88612531%20L9.3655804%2C5.08386697%20C6.30863324%2C5.95328639%204.91766383%2C7.29155859%204.91766383%2C7.29155859%20C4.91766383%2C7.29155859%205.28196937%2C7.0822947%205.92365547%2C6.81152249%20C7.74298043%2C6.01903084%209.17597207%2C5.80570029%209.76902761%2C5.7489364%20C9.8639165%2C5.73538084%209.95728038%2C5.72097807%2010.0535248%2C5.70877807%20C11.0950998%2C5.5781364%2012.2517276%2C5.5415364%2013.4801998%2C5.67844751%20C15.0892442%2C5.85856695%2016.8231691%2C6.33656972%2018.5850524%2C7.29155859%20C18.5850524%2C7.29155859%2017.2537274%2C6.02580861%2014.3633442%2C5.15621974%20L14.6003969%2C4.88612531%20C14.6003969%2C4.88612531%2016.9136525%2C4.8285142%2019.3529746%2C6.6495336%20Z%20M14.9835861%2C14.854549%20C15.9424722%2C14.854549%2016.7185277%2C14.0222379%2016.7185277%2C12.9948963%20C16.7185277%2C11.9684018%2015.9424722%2C11.1359213%2014.9835861%2C11.1359213%20C14.0260555%2C11.1359213%2013.25%2C11.9684018%2013.25%2C12.9948963%20C13.25%2C14.0222379%2014.0260555%2C14.854549%2014.9835861%2C14.854549%20Z%20M8.73511107%2C14.854549%20C9.69264161%2C14.854549%2010.4686971%2C14.0222379%2010.4686971%2C12.9948963%20C10.4686971%2C11.9684018%209.69264161%2C11.1359213%208.73511107%2C11.1359213%20C7.77605554%2C11.1359213%207%2C11.9684018%207%2C12.9948963%20C7%2C14.0222379%207.77605554%2C14.854549%208.73511107%2C14.854549%20Z%22/%3E%3C/svg%3E")';
 
   const THEMES = [
     {
@@ -1217,9 +1214,9 @@
     const css = `/**
  * @name Solunar — ${cleanName}
  * @author ${cleanAuthor}
- * @version 1.0.0
- * @description Custom Solunar glassmorphic theme generated via Solunar Studio.
- * @source https://github.com/solunarofcl/Solunar
+ * @version 2.0.0
+ * @description Custom Solunar v2 glassmorphic theme generated via Solunar Studio.
+ * @source https://github.com/solunarofcl/Solunar/tree/v2
  */
 
 ${imports.join("\n")}
@@ -1231,47 +1228,17 @@ ${imports.join("\n")}
   --success-color: ${preset.success};
   --danger-color: ${preset.danger};
 
-  /* Background */
+  /* Background & Glass */
   --background-shading-percent: ${studio.shadingPct}%;
   --background-image: url(${exportImgUrl});
-  --background-position: center;
-  --background-size: cover;
-  --background-attachment: fixed;
   --background-filter: brightness(${studio.brightness}) contrast(${studio.contrast}) saturate(${studio.saturate});
-  --modal-blur: ${studio.blur}px;
-  --popout-blur: ${studio.blur}px;
-
-  /* User Popout / Modal */
-  --user-popout-image: var(--background-image);
-  --user-popout-position: var(--background-position);
-  --user-popout-size: var(--background-size);
-  --user-popout-attachment: var(--background-attachment);
-  --user-popout-filter: var(--background-filter);
-
-  --user-modal-image: var(--background-image);
-  --user-modal-position: var(--background-position);
-  --user-modal-size: var(--background-size);
-  --user-modal-attachment: var(--background-attachment);
-  --user-modal-filter: var(--background-filter);
+  --glass-blur: ${studio.blur}px;
 
   /* Channels & Typography */
-  --channel-selected-bg: ${hexToRgba(studio.main, 0.28)};
   --channel-unread: ${studio.unread};
   --channel-unread-hover: ${studio.unread};
   --focus-color: var(--main-color);
-  --main-font: ${studio.font};
-  --code-font: Consolas, "gg mono", monospace;
-  --home-icon: ${DEFAULT_HOME_ICON};
-  --home-size: cover;${addonVars.join("\n")}
-}
-
-/* Glass Blur Depth */
-[class*="sidebar_"][class*="settings"],
-[class*="sidebarRegion_"],
-[class*="layers_"] [class*="sidebar_"],
-[class*="contentRegion_"] {
-  backdrop-filter: blur(${studio.blur}px);
-  -webkit-backdrop-filter: blur(${studio.blur}px);
+  --main-font: ${studio.font};${addonVars.join("\n")}
 }`;
 
     studioCodeOutput.textContent = css;
