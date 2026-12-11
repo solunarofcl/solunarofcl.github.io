@@ -1238,6 +1238,8 @@ ${imports.join("\n")}
   --background-size: cover;
   --background-attachment: fixed;
   --background-filter: brightness(${studio.brightness}) contrast(${studio.contrast}) saturate(${studio.saturate});
+  --modal-blur: ${studio.blur}px;
+  --popout-blur: ${studio.blur}px;
 
   /* User Popout / Modal */
   --user-popout-image: var(--background-image);
