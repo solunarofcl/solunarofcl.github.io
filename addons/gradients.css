@@ -2,117 +2,106 @@
  * @name Solunar Add-on: Gradients
  * @author frozenofcl
  * @version 2.0.0
- * @description Gradient add-on for Solunar (adapted from ClearVision Addons by Nyx / ClearVision Team), make sure this is added first!
+ * @description Clean-room gradient accents add-on for Solunar v2 glassmorphism. Place before your theme import.
  * @source https://github.com/solunarofcl/Addons
  */
-/*add the contents of the root below into the root of of your theme file or copy the entire root below into the bottom of your theme
-
 :root {
-	--gradient-color1: var(--main-color);
-	--gradient-color2: var(--hover-color);
-	--gradient-direction: 130deg;
-}
-
-*/
-/* ### Gradients for Solunar (originally ClearVision v7 by Nyx) ### */
-:root {
-  /* Gradients */
-  --gradient-color1: var(--main-color); /* primary color [default: var(--main-color) */
-  --gradient-color2: var(--hover-color); /* secondary color [default: var(--hover-color) */
-  --gradient-direction: 130deg; /* angle of gradient [default: 130deg] */
+  --gradient-color1: var(--main-color);
+  --gradient-color2: var(--hover-color);
+  --gradient-direction: 130deg;
 }
 
 .bd-toast,
-.link_TNyK-N::before,
-.containerDragAfter_Wx6SnQ::before,
-.containerDragAfter_Wx6SnQ::after,
-.containerDragBefore_Wx6SnQ::before,
-.containerDragBefore_Wx6SnQ::after,
-.containerUserOver_Wx6SnQ::after,
-.unread_oJAkDB::after,
-.mention_oJAkDB::after,
-.privateChannels_u88IQl .channel_zln_tS .interactive_zln_tS.interactiveSelected_zln_tS::before,
-.button_DC2Jmc,
-.bar_t1P8Sn,
-.newMessagesBar_j9Vvzj,
-.jumpToPresentBar_j9Vvzj:hover,
-.hasMore_j9Vvzj:hover,
-[aria-selected=true].clickable_CAMiwx .base_CAMiwx,
-[aria-disabled=false].clickable_CAMiwx .base_CAMiwx:hover,
-.numberBadge_lMvXrQ,
-.lookFilled_9OQtot.colorBrand_9OQtot,
-.lookFilled_9OQtot.colorGreen_9OQtot,
-.lookFilled_9OQtot.colorPrimary_9OQtot,
-.primary_F7qvhY,
-:is(.slider_p3RiOL, .slider_OnqacX) :is(.barFill_p3RiOL, .barFill_OnqacX),
-:is(.theme-dark, .theme-darker, .theme-midnight) .tooltip_3_v8qp.tooltipBrand_3_v8qp,
-.item__o8_Xq,
-.iconBadge_rwEpIL.isCurrentUserConnected_rwEpIL,
-.circleIconButton_g8YUxD.selected_g8YUxD,
-.container_Ax3P1g,
-.searchFilter_tknKcK,
-.searchAnswer_tknKcK,
-.progressBar_GQQbyK,
-.mediaBarGrabber_s1cr3c,
-.mediaBarProgress_s1cr3c,
-.mediaBarProgress_s1cr3c::before,
-.mediaBarProgress_s1cr3c::after,
-.bubble_s1cr3c,
-.picker_1lN7Eh :is(.soundButton_N99eHz, .soundButtonRefresh__9be63),
-.picker_1lN7Eh .categoryIcon_X9_kMu.selected_X9_kMu,
-.uploadIcon_YeZ5Kj,
-.content_rfDq2B .categoryFadeBlurple_d2GpC2::after,
-.content_rfDq2B .result_H8nOze[style*="background-color:"],
-.tag_isqatr,
-.friendRequestsButton_QwUPp6,
-.item_6zZYhF.selected_6zZYhF::after,
-.wrapper_TNyK-N.modeSelected_TNyK-N .link_TNyK-N::before,
-.wrapper_JJ-hgR.selected_JJ-hgR .childWrapper_JJ-hgR,
-.mention_oJAkDB,
-.mini_p3RiOL :is(.barFill_p3RiOL, .barFill_OnqacX),
-.colorBrand_Q02kKo,
-.tabBar_zrUwGA .addFriend_zrUwGA,
-.replying_SY_P2T::before,
-.ephemeral_SY_P2T::before,
-.checkboxSelected_SZxRc8,
-.cardBrand_qCN-Ri {
+[class*=sidebarList_] :is([class^=wrapper_], [class*=" wrapper_"])[class*=modeSelected_] :is([class^=link_], [class*=" link_"])::before,
+[class*=sidebarList_] :is([class^=link_], [class*=" link_"])[class*=modeSelected_]::before,
+[class*=sidebarList_] :is([class*=containerDragAfter_], [class*=containerDragBefore_]):is(::before, ::after),
+[class*=sidebarList_] [class*=containerUserOver_]::after,
+[class*=sidebarList_] :is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=link_], [class*=" link_"])) :is([class^=unread_], [class*=" unread_"]),
+[class*=sidebarList_] :is([class^=bar_], [class*=" bar_"]):not(:is([class^=hidden_], [class*=" hidden_"])):is(:has(> :is([class^=barText_], [class*=" barText_"])), :has(> :is([class^=text_], [class*=" text_"]))),
+[class*=privateChannels_] [class*=interactive_]:is([class*=interactiveSelected_], :is([class^=selected_], [class*=" selected_"]))::before,
+[class*=privateChannels_] [class*=friendRequestsButton_],
+:is([class^=page_], [class*=" page_"]):has([class*=mainTableContainer_]) [class*=actionButton_],
+[class*=newMessagesBar_],
+[class*=jumpToPresentBar_]:hover,
+:is([class^=hasMore_], [class*=" hasMore_"]):hover,
+[class*=autocomplete_] :is([class^=clickable_], [class*=" clickable_"])[aria-selected=true] :is([class^=base_], [class*=" base_"]),
+[class*=autocomplete_] :is([class^=clickable_], [class*=" clickable_"])[aria-disabled=false] :is([class^=base_], [class*=" base_"]):hover,
+[class*=numberBadge_],
+:is([class^=lookFilled_], [class*=" lookFilled_"]):is(:is([class^=colorBrand_], [class*=" colorBrand_"]), :is([class^=colorGreen_], [class*=" colorGreen_"]), [class*=colorPrimary_]),
+:is([class^=button_], [class*=" button_"]):is([class^=primary_], [class*=" primary_"]),
+:is([class^=button_], [class*=" button_"]):is([class^=active_], [class*=" active_"]),
+:is([class^=slider_], [class*=" slider_"]) :is([class^=barFill_], [class*=" barFill_"]),
+:is([class^=mini_], [class*=" mini_"]) :is([class^=barFill_], [class*=" barFill_"]),
+[class*=switchIndicator_]:not([style*="background-color: rgba(0, 0, 0, 0.12)"]),
+:is([class^=pageButton_], [class*=" pageButton_"])[class*=activeButton_],
+:is(.theme-dark, .theme-darker, .theme-midnight) :is([class^=tooltip_], [class*=" tooltip_"])[class*=tooltipBrand_],
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is(:is([class^=listItem_], [class*=" listItem_"]) :is(:is([class^=pill_], [class*=" pill_"]), :is([class^=wrapper_], [class*=" wrapper_"]):has(> :is([class^=item_], [class*=" item_"]))) :is([class^=item_], [class*=" item_"]),
+:is([class^=iconBadge_], [class*=" iconBadge_"])[class*=isCurrentUserConnected_],
+:is([class^=mention_], [class*=" mention_"]),
+:is([class^=wrapper_], [class*=" wrapper_"]):is([class^=selected_], [class*=" selected_"]) :is([class*=childWrapper_], [class*=childWrapperNoHoverBg_])),
+[class*=circleIconButton_]:is([class^=selected_], [class*=" selected_"]),
+[class*=searchFilter_],
+[class*=searchAnswer_],
+:is([class^=upload_], [class*=" upload_"]) [class*=progressBar_],
+:is(:is([class^=attachment_], [class*=" attachment_"]), :is([class^=upload_], [class*=" upload_"]), :is([class^=file_], [class*=" file_"])) :is([class^=progress_], [class*=" progress_"]) :is([class^=fill_], [class*=" fill_"]),
+[class*=mediaBarGrabber_],
+[class*=mediaBarProgress_],
+[class*=mediaBarProgress_]::before,
+[class*=mediaBarProgress_]::after,
+:is([class^=bubble_], [class*=" bubble_"]),
+:is([class^=picker_], [class*=" picker_"]):has([class*=soundButtonWrapper_]) :is([class*=soundButton_], [class*=soundButtonRefresh_]),
+:is([class^=picker_], [class*=" picker_"]):has([class*=soundButtonWrapper_]) [class*=categoryIcon_]:is([class^=selected_], [class*=" selected_"]),
+:is([class^=uploadIcon_], [class*=" uploadIcon_"]),
+[class*=contentWrapper_] [class*=categoryFadeBlurple_]::after,
+[class*=contentWrapper_] :is([class^=result_], [class*=" result_"])[style*="background-color:"],
+:is([class^=popout_], [class*=" popout_"]) [class*=tagContainer_],
+[class*=standardSidebarView_] :is([class^=item_], [class*=" item_"]):is([class^=active_], [class*=" active_"])::before,
+:is([class^=top_], [class*=" top_"]) :is([class^=item_], [class*=" item_"]):is([class^=selected_], [class*=" selected_"])::after,
+:is(:is([class^=topPill_], [class*=" topPill_"]), :is([class^=side_], [class*=" side_"])) :is([class^=themed_], [class*=" themed_"]):is([class^=item_], [class*=" item_"]):is([class^=selected_], [class*=" selected_"]),
+:is([class^=notice_], [class*=" notice_"]):is([class^=colorBrand_], [class*=" colorBrand_"]),
+:is([class^=tabBar_], [class*=" tabBar_"]) :is([class^=addFriend_], [class*=" addFriend_"])[aria-selected=true],
+:is([class^=replying_], [class*=" replying_"])::before,
+:is([class^=mentioned_], [class*=" mentioned_"])::before,
+:is([class^=ephemeral_], [class*=" ephemeral_"])::before,
+[class*=answerInner_] [class*=checkboxSelected_],
+[class*=checkboxOption_][data-selected] [class*=checkboxIndicator_],
+:is([class^=cardBrand_], [class*=" cardBrand_"]) {
   background: linear-gradient(var(--gradient-direction), var(--gradient-color1), var(--gradient-color2)) !important;
 }
 
-.members_86es0b .membersGroup_86es0b:not([style*="color: rgb"], #MemberCount h3) span,
-.sidebar_pog62O .containerDefault_yOdhm_ .wrapper_yOdhm_ .name_yOdhm_ .overflow__WDjet,
-.privateChannels_u88IQl .privateChannelsHeaderContainer_Bce46W .headerText_Bce46W,
-.headerText_6zZYhF {
+:is([class^=members_], [class*=" members_"]) [class*=membersGroup_]:not([style*="color: rgb"], #MemberCount h3) span,
+[class*=sidebarList_] [class*=wrapperCommon_] :is([class^=name_], [class*=" name_"]) :is(span, :is([class^=overflow_], [class*=" overflow_"])),
+[class*=privateChannels_] :is([class^=headerText_], [class*=" headerText_"]),
+[class*=privateChannels_] :is([class^=headerText_], [class*=" headerText_"]) > span,
+[class*=standardSidebarView_] [class*=sectionLabel_] :is([class^=label_], [class*=" label_"]),
+:is([class^=side_], [class*=" side_"]) :is([class^=header_], [class*=" header_"]),
+:is([class^=side_], [class*=" side_"]) :is([class^=header_], [class*=" header_"]) > span {
   background-image: linear-gradient(var(--gradient-direction), var(--gradient-color1), var(--gradient-color2)) !important;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
 }
 
-.members_86es0b .membersGroup_86es0b:not([style*="color: rgb"])::before,
-.sidebar_pog62O .containerDefault_yOdhm_ .wrapper_yOdhm_ .name_yOdhm_::before,
-.privateChannels_u88IQl .privateChannelsHeaderContainer_Bce46W .headerText_Bce46W::before,
-.sidebar_jnk11m .header_6zZYhF::before {
-  background: linear-gradient(to left, var(--gradient-color1) 50%, transparent) !important;
-}
-.members_86es0b .membersGroup_86es0b:not([style*="color: rgb"])::after,
-.sidebar_pog62O .containerDefault_yOdhm_ .wrapper_yOdhm_ .name_yOdhm_::after,
-.privateChannels_u88IQl .privateChannelsHeaderContainer_Bce46W .headerText_Bce46W::after,
-.sidebar_jnk11m .header_6zZYhF::after {
-  background: linear-gradient(to right, var(--gradient-color1) 50%, transparent) !important;
+:is([class^=members_], [class*=" members_"]) [class*=membersGroup_]:not([style*="color: rgb"])::before,
+[class*=sidebarList_] [class*=wrapperCommon_] :is([class^=name_], [class*=" name_"])::before,
+[class*=privateChannels_] :is([class^=headerText_], [class*=" headerText_"])::before,
+[class*=standardSidebarView_] [class*=sectionLabel_]::before,
+:is([class^=side_], [class*=" side_"]) :is([class^=header_], [class*=" header_"])::before {
+  background: linear-gradient(var(--gradient-direction), var(--gradient-color1), var(--gradient-color2)) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  box-shadow: 0 0 6px var(--gradient-color1) !important;
 }
 
-.numberBadge_lMvXrQ {
+[class*=numberBadge_] {
   box-shadow: none !important;
 }
 
-.mediaBarWrapper_s1cr3c,
-.mediaBarProgress_s1cr3c,
-.buffer_s1cr3c {
+:is([class*=mediaBarWrapper_], [class*=mediaBarProgress_], :is([class^=buffer_], [class*=" buffer_"])) {
   border-radius: 3px;
 }
 
-.fakeEdges_s1cr3c::before,
-.fakeEdges_s1cr3c::after {
+:is([class^=fakeEdges_], [class*=" fakeEdges_"])::before,
+:is([class^=fakeEdges_], [class*=" fakeEdges_"])::after {
   content: unset;
 }

@@ -2,22 +2,11 @@
  * @name Solunar Add-on: Server Size
  * @author frozenofcl
  * @version 2.0.0
- * @description Server Size add-on for Solunar (adapted from ClearVision Addons by Nyx / ClearVision Team), make sure this is added first!
+ * @description Clean-room customizable guild rail icon & folder sizing add-on for Solunar v2.
  * @source https://github.com/solunarofcl/Addons
  */
-/*add the contents of the root below into the root of of your theme file or copy the entire root below into the bottom of your theme
-
 :root {
   --server-size: 48px;
-}
-
-*/
-/* ### Server Size for Solunar (originally ClearVision v7 by Nyx) ### */
-:root {
-  --server-size: 48px;
-}
-
-:root {
   --solunar-guildbar-native: 40;
 }
 
@@ -31,79 +20,58 @@
   --guildbar-folder-size: calc(var(--server-size) * 1.2) !important;
 }
 
-/*actual server icon*/
-.wrapper_hqZPsU:has(> .shiftSVG_hqZPsU) {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=wrapper_], [class*=" wrapper_"]):has(> :is([class^=shiftSVG_], [class*=" shiftSVG_"])) {
   width: var(--server-size) !important;
   height: var(--server-size) !important;
 }
-
-.wrapper_hqZPsU:has(> .svg_hqZPsU:not(.shiftSVG_hqZPsU)) {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=wrapper_], [class*=" wrapper_"]):has(> :is([class^=svg_], [class*=" svg_"]):not(:is([class^=shiftSVG_], [class*=" shiftSVG_"]))) {
   width: var(--guildbar-folder-size) !important;
   height: var(--guildbar-folder-size) !important;
 }
-
-.refresh-fast-follow-avatars .wrapper_hqZPsU:has(> .svg_hqZPsU:not(.shiftSVG_hqZPsU)) {
+.refresh-fast-follow-avatars :is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=wrapper_], [class*=" wrapper_"]):has(> :is([class^=svg_], [class*=" svg_"]):not(:is([class^=shiftSVG_], [class*=" shiftSVG_"]))), .refresh-fast-follow-avatars:is([class^=wrapper_], [class*=" wrapper_"]) :is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=wrapper_], [class*=" wrapper_"]):has(> :is([class^=svg_], [class*=" svg_"]):not(:is([class^=shiftSVG_], [class*=" shiftSVG_"]))) {
   width: var(--guildbar-avatar-size) !important;
   height: var(--guildbar-avatar-size) !important;
 }
-
-.svg_hqZPsU.shiftSVG_hqZPsU {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=svg_], [class*=" svg_"]):is([class^=shiftSVG_], [class*=" shiftSVG_"]) {
   width: calc(var(--server-size) * (var(--solunar-guildbar-native) + 8) / var(--solunar-guildbar-native));
   height: calc(var(--server-size) * (var(--solunar-guildbar-native) + 8) / var(--solunar-guildbar-native));
   top: calc(var(--server-size) * -4 / var(--solunar-guildbar-native));
   inset-inline-start: calc(var(--server-size) * -4 / var(--solunar-guildbar-native));
 }
-
-.svg_hqZPsU:not(.shiftSVG_hqZPsU) {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=svg_], [class*=" svg_"]):not(:is([class^=shiftSVG_], [class*=" shiftSVG_"])) {
   width: 100%;
   height: 100%;
 }
-
-.svg_hqZPsU foreignObject {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=svg_], [class*=" svg_"]) foreignObject {
   --guildbar-avatar-size: calc(var(--solunar-guildbar-native) * 1px);
   --guildbar-folder-size: calc((var(--solunar-guildbar-native) + 8) * 1px);
 }
-
-/*UNREAD/SELECTED INDICATOR*/
-/*wrapper*/
-.wrapper__o8_Xq {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=listItem_], [class*=" listItem_"]) > :is(:is([class^=pill_], [class*=" pill_"]), :is([class^=wrapper_], [class*=" wrapper_"]):has(> :is([class^=item_], [class*=" item_"]))) {
   width: calc(var(--server-size) / 5);
 }
-
-/*actual color*/
-.listItem_rwEpIL .item__o8_Xq {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=listItem_], [class*=" listItem_"]) > :is(:is([class^=pill_], [class*=" pill_"]), :is([class^=wrapper_], [class*=" wrapper_"]):has(> :is([class^=item_], [class*=" item_"]))) > :is([class^=item_], [class*=" item_"]) {
   width: calc(var(--server-size) / 5);
   height: calc(var(--server-size) / 5);
   margin-inline-start: calc(var(--server-size) / -10);
 }
-.listItem_rwEpIL .item__o8_Xq.hovered__o8_Xq {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=listItem_], [class*=" listItem_"]) > :is(:is([class^=pill_], [class*=" pill_"]), :is([class^=wrapper_], [class*=" wrapper_"]):has(> :is([class^=item_], [class*=" item_"]))) > :is([class^=item_], [class*=" item_"]):is([class^=hovered_], [class*=" hovered_"]) {
   height: calc(var(--server-size) / 2);
 }
-.listItem_rwEpIL .item__o8_Xq {
-  /*currently selected*/
-}
-.listItem_rwEpIL .item__o8_Xq.selected__o8_Xq {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=listItem_], [class*=" listItem_"]) > :is(:is([class^=pill_], [class*=" pill_"]), :is([class^=wrapper_], [class*=" wrapper_"]):has(> :is([class^=item_], [class*=" item_"]))) > :is([class^=item_], [class*=" item_"]):is([class^=selected_], [class*=" selected_"]) {
   height: var(--server-size);
 }
-
-/*the folder bg height lol*/
-.folderGroup_RTMSuZ.isExpanded_RTMSuZ .folderGuildsList_RTMSuZ[style*=height] {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) [class*=folderGroup_]:is([class^=isExpanded_], [class*=" isExpanded_"]) [class*=folderGuildsList_][style*=height] {
   height: auto !important;
 }
-
-/*ping icon*/
-.listItem_rwEpIL :is(.lowerBadge_hqZPsU, .upperBadge_hqZPsU) .base_lMvXrQ {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=listItem_], [class*=" listItem_"]) :is(:is([class^=lowerBadge_], [class*=" lowerBadge_"]), :is([class^=upperBadge_], [class*=" upperBadge_"])) :is([class^=base_], [class*=" base_"]) {
   min-width: calc(16px * var(--server-size) / var(--solunar-guildbar-native));
   height: calc(16px * var(--server-size) / var(--solunar-guildbar-native));
   min-height: calc(16px * var(--server-size) / var(--solunar-guildbar-native));
   font-size: calc(12px * var(--server-size) / var(--solunar-guildbar-native));
 }
-.listItem_rwEpIL :is(.lowerBadge_hqZPsU, .upperBadge_hqZPsU) .iconBadge_rwEpIL {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=listItem_], [class*=" listItem_"]) :is(:is([class^=lowerBadge_], [class*=" lowerBadge_"]), :is([class^=upperBadge_], [class*=" upperBadge_"])) :is([class^=iconBadge_], [class*=" iconBadge_"]) {
   width: calc(16px * var(--server-size) / var(--solunar-guildbar-native));
 }
-.listItem_rwEpIL :is(.lowerBadge_hqZPsU, .upperBadge_hqZPsU) {
-  /*keep it round because border-radius 8 only works when the width is 16 lol*/
-}
-.listItem_rwEpIL :is(.lowerBadge_hqZPsU, .upperBadge_hqZPsU) .baseShapeRound_lMvXrQ {
+:is(:is([class^=guilds_], [class*=" guilds_"]), nav:has([data-list-id=guildsnav]), nav:is([class^=wrapper_], [class*=" wrapper_"]):has(:is([class^=tree_], [class*=" tree_"]))) :is([class^=listItem_], [class*=" listItem_"]) :is(:is([class^=lowerBadge_], [class*=" lowerBadge_"]), :is([class^=upperBadge_], [class*=" upperBadge_"])) [class*=baseShapeRound_] {
   border-radius: 100%;
 }

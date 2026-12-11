@@ -1,8 +1,44 @@
 (() => {
-  const CDN_THEMES_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/";
-  const CDN_CORE_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@main/theme/";
-  const CDN_ADDONS_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Addons@main/";
+  const VERSION_CONFIG = {
+    v2: {
+      label: "v2.0",
+      mobileLabel: "v2 (Clean-Room)",
+      themesBase: "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@refs/heads/v2/",
+      coreBase: "https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@refs/heads/v2/theme/",
+      addonsBase: "https://cdn.jsdelivr.net/gh/solunarofcl/Addons@refs/heads/v2/",
+      rawThemesBase: "https://raw.githubusercontent.com/solunarofcl/Themes/v2/",
+      rawCoreBase: "https://raw.githubusercontent.com/solunarofcl/Solunar/v2/theme/",
+      rawAddonsBase: "https://raw.githubusercontent.com/solunarofcl/Addons/v2/",
+      cloneCmd: "git clone -b v2 https://github.com/solunarofcl/Solunar.git\ncd Solunar\nnpm install\nnpm run build",
+      eyebrow: "v2 Clean-Room Glassmorphism \u00b7 Vencord \u00b7 Vesktop \u00b7 BetterDiscord",
+      activity: "Building Solunar v2",
+      embedTitle: "Solunar Framework v2.0",
+      footerHtml:
+        '<strong>Solunar v2</strong> by <a href="https://github.com/frozenofcl" target="_blank" rel="noopener">frozenofcl</a> &middot; Clean-room MIT License &middot; <a href="https://github.com/solunarofcl/Solunar/tree/v2" target="_blank" rel="noopener">v2 Branch</a>'
+    },
+    v1: {
+      label: "v1.0",
+      mobileLabel: "v1 (Legacy)",
+      themesBase: "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/",
+      coreBase: "https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@main/theme/",
+      addonsBase: "https://cdn.jsdelivr.net/gh/solunarofcl/Addons@main/",
+      rawThemesBase: "https://raw.githubusercontent.com/solunarofcl/Themes/main/",
+      rawCoreBase: "https://raw.githubusercontent.com/solunarofcl/Solunar/main/theme/",
+      rawAddonsBase: "https://raw.githubusercontent.com/solunarofcl/Addons/main/",
+      cloneCmd: "git clone https://github.com/solunarofcl/Solunar.git\ncd Solunar\nnpm install\nnpm run build",
+      eyebrow: "Legacy v1 \u00b7 Vencord \u00b7 Vesktop \u00b7 BetterDiscord \u00b7 Zero ClearVision CDN",
+      activity: "Editing Solunar v1",
+      embedTitle: "Solunar Framework v1.0",
+      footerHtml:
+        '<strong>Solunar v1</strong> by <a href="https://github.com/frozenofcl" target="_blank" rel="noopener">frozenofcl</a> &middot; MIT License &middot; Core adapted from <a href="https://github.com/ClearVision/ClearVision-v7" target="_blank" rel="noopener">ClearVision v7</a> (Apache-2.0)'
+    }
+  };
   const ASSETS_IMG_BASE = "https://raw.githubusercontent.com/solunarofcl/Assets/main/images/";
+  let activeVersion = "v2";
+
+  function getVer() {
+    return VERSION_CONFIG[activeVersion] || VERSION_CONFIG.v2;
+  }
 
   const DEFAULT_HOME_ICON =
     'url("data:image/svg+xml,%3Csvg%20fill%3D%22%23FFFFFF%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M19.3529746%2C6.6495336%20C19.3529746%2C6.6495336%2021.7924662%2C11.032553%2021.7924662%2C16.4386778%20C21.7924662%2C16.4386778%2020.3621857%2C18.8861333%2016.6198358%2C19%20C16.6198358%2C19%2016.0157664%2C18.2739306%2015.5092969%2C17.6373278%20C17.7346108%2C17.0185167%2018.5728524%2C15.6375445%2018.5728524%2C15.6375445%20C17.8725385%2C16.0926723%2017.2128913%2C16.4095334%2016.6186497%2C16.6343862%20C15.7732914%2C16.9825945%2014.9499608%2C17.2169361%2014.1559442%2C17.3623195%20C12.5348692%2C17.6612195%2011.0420637%2C17.5885278%209.76496094%2C17.353%20C8.80200819%2C17.1749139%207.96241098%2C16.90465%207.27836377%2C16.6304889%20C6.88965823%2C16.4829028%206.47248601%2C16.2926167%206.03362491%2C16.0521751%20C5.97804714%2C16.0221834%205.92518047%2C15.9937167%205.87638047%2C15.9660973%20C5.85079436%2C15.951864%205.82639436%2C15.9389862%205.80199436%2C15.9240751%20C5.49970548%2C15.7519195%205.33466659%2C15.6375445%205.33466659%2C15.6375445%20C5.33466659%2C15.6375445%206.14884713%2C16.9797139%208.30350264%2C17.6117417%20C7.79296654%2C18.2537667%207.17279989%2C19%207.17279989%2C19%20C3.43044997%2C18.8861333%202%2C16.4386778%202%2C16.4386778%20C2%2C11.032553%204.43813606%2C6.6495336%204.43813606%2C6.6495336%20C6.87881378%2C4.8285142%209.19088318%2C4.88612531%209.19088318%2C4.88612531%20L9.3655804%2C5.08386697%20C6.30863324%2C5.95328639%204.91766383%2C7.29155859%204.91766383%2C7.29155859%20C4.91766383%2C7.29155859%205.28196937%2C7.0822947%205.92365547%2C6.81152249%20C7.74298043%2C6.01903084%209.17597207%2C5.80570029%209.76902761%2C5.7489364%20C9.8639165%2C5.73538084%209.95728038%2C5.72097807%2010.0535248%2C5.70877807%20C11.0950998%2C5.5781364%2012.2517276%2C5.5415364%2013.4801998%2C5.67844751%20C15.0892442%2C5.85856695%2016.8231691%2C6.33656972%2018.5850524%2C7.29155859%20C18.5850524%2C7.29155859%2017.2537274%2C6.02580861%2014.3633442%2C5.15621974%20L14.6003969%2C4.88612531%20C14.6003969%2C4.88612531%2016.9136525%2C4.8285142%2019.3529746%2C6.6495336%20Z%20M14.9835861%2C14.854549%20C15.9424722%2C14.854549%2016.7185277%2C14.0222379%2016.7185277%2C12.9948963%20C16.7185277%2C11.9684018%2015.9424722%2C11.1359213%2014.9835861%2C11.1359213%20C14.0260555%2C11.1359213%2013.25%2C11.9684018%2013.25%2C12.9948963%20C13.25%2C14.0222379%2014.0260555%2C14.854549%2014.9835861%2C14.854549%20Z%20M8.73511107%2C14.854549%20C9.69264161%2C14.854549%2010.4686971%2C14.0222379%2010.4686971%2C12.9948963%20C10.4686971%2C11.9684018%209.69264161%2C11.1359213%208.73511107%2C11.1359213%20C7.77605554%2C11.1359213%207%2C11.9684018%207%2C12.9948963%20C7%2C14.0222379%207.77605554%2C14.854549%208.73511107%2C14.854549%20Z%22/%3E%3C/svg%3E")';
@@ -650,38 +686,47 @@
     }
   ];
 
-  const MODULES = [
-    {
-      name: "theme/main.css",
-      localHref: "theme/main.css",
-      cdnUrl: `${CDN_CORE_BASE}main.css`,
-      desc: "Core glassmorphism & Discord layout"
-    },
-    {
-      name: "theme/vencord.css",
-      localHref: "theme/vencord.css",
-      cdnUrl: `${CDN_CORE_BASE}vencord.css`,
-      desc: "Vencord plugins & settings styling"
-    },
-    {
-      name: "theme/betterdiscord.css",
-      localHref: "theme/betterdiscord.css",
-      cdnUrl: `${CDN_CORE_BASE}betterdiscord.css`,
-      desc: "BetterDiscord store & addon cards"
-    },
-    {
-      name: "addons/gradients.css",
-      localHref: "addons/gradients.css",
-      cdnUrl: `${CDN_ADDONS_BASE}gradients.css`,
-      desc: "Optional gradient accent addon"
-    },
-    {
-      name: "addons/serversize.css",
-      localHref: "addons/serversize.css",
-      cdnUrl: `${CDN_ADDONS_BASE}serversize.css`,
-      desc: "Optional custom server icon sizing"
-    }
-  ];
+  function getModules() {
+    const v = getVer();
+    const isV2 = activeVersion === "v2";
+    return [
+      {
+        name: "theme/main.css",
+        localHref: isV2 ? "theme/main.css" : `${v.rawCoreBase}main.css`,
+        downloadable: isV2,
+        cdnUrl: `${v.coreBase}main.css`,
+        desc: isV2 ? "Clean-room glassmorphism & dc() layout" : "Legacy v1 glassmorphism & Discord layout"
+      },
+      {
+        name: "theme/vencord.css",
+        localHref: isV2 ? "theme/vencord.css" : `${v.rawCoreBase}vencord.css`,
+        downloadable: isV2,
+        cdnUrl: `${v.coreBase}vencord.css`,
+        desc: "Vencord plugins & settings styling"
+      },
+      {
+        name: "theme/betterdiscord.css",
+        localHref: isV2 ? "theme/betterdiscord.css" : `${v.rawCoreBase}betterdiscord.css`,
+        downloadable: isV2,
+        cdnUrl: `${v.coreBase}betterdiscord.css`,
+        desc: "BetterDiscord store & addon cards"
+      },
+      {
+        name: "addons/gradients.css",
+        localHref: isV2 ? "addons/gradients.css" : `${v.rawAddonsBase}gradients.css`,
+        downloadable: isV2,
+        cdnUrl: `${v.addonsBase}gradients.css`,
+        desc: "Optional gradient accent addon"
+      },
+      {
+        name: "addons/serversize.css",
+        localHref: isV2 ? "addons/serversize.css" : `${v.rawAddonsBase}serversize.css`,
+        downloadable: isV2,
+        cdnUrl: `${v.addonsBase}serversize.css`,
+        desc: "Optional custom server icon sizing"
+      }
+    ];
+  }
 
   const CHANNELS = {
     showcase: {
@@ -694,10 +739,10 @@
           initial: "F",
           time: "Today at 14:20",
           accentAuthor: true,
-          text: "Welcome to Solunar — a standalone glassmorphic theme framework built for Vencord, Vesktop, and BetterDiscord with zero ClearVision CDN dependencies.",
+          text: "Welcome to Solunar — a clean-room glassmorphic theme framework built for Vencord, Vesktop, and BetterDiscord with 32 curated presets and modular add-ons.",
           embed: {
-            title: "Solunar Framework v1.0",
-            desc: "Switch any of the 32 presets above, toggle Dark / Darker / Midnight / Light shading, or open the Studio below to export your own .theme.css."
+            title: "Solunar Framework v2.0",
+            desc: "Switch any of the 32 presets above, toggle Dark / Darker / Midnight / Light shading, or use the v2/v1 switcher and Studio below to export your .theme.css."
           },
           reactions: [
             { emoji: "🌙", count: 24, active: true },
@@ -846,6 +891,13 @@
   const themeGrid = document.getElementById("theme-grid");
   const moduleGrid = document.getElementById("module-grid");
   const installCdnSample = document.getElementById("install-cdn-sample");
+  const installBuildCmd = document.getElementById("install-build-cmd");
+  const brandVersionEl = document.getElementById("brand-version");
+  const mobileVersionToggle = document.getElementById("mobile-version-toggle");
+  const mobileVersionState = document.getElementById("mobile-version-state");
+  const heroEyebrowText = document.getElementById("hero-eyebrow-text");
+  const dcMemberVersionActivity = document.getElementById("dc-member-version-activity");
+  const footerAttribution = document.getElementById("footer-attribution");
   const toastEl = document.getElementById("toast");
 
   // Studio Inputs
@@ -1063,7 +1115,7 @@
     if (navThemeName) navThemeName.textContent = t.name;
     if (heroCopyName) heroCopyName.textContent = t.name;
     if (previewThemeLabel) previewThemeLabel.textContent = t.name;
-    if (installCdnSample) installCdnSample.textContent = `${CDN_THEMES_BASE}${t.file}`;
+    if (installCdnSample) installCdnSample.textContent = `${getVer().themesBase}${t.file}`;
 
     document.querySelectorAll(".dock-pill").forEach((pill, idx) => {
       const isAct = idx === activeIndex;
@@ -1190,11 +1242,13 @@
     const slug = cleanName.replace(/[^a-zA-Z0-9]+/g, "") || "SolunarCustom";
     studioFilename.textContent = `${slug}.theme.css`;
 
-    const imports = [`@import url("${CDN_CORE_BASE}main.css");`];
-    if (studio.importVencord) imports.push(`@import url("${CDN_CORE_BASE}vencord.css");`);
-    if (studio.importBD) imports.push(`@import url("${CDN_CORE_BASE}betterdiscord.css");`);
-    if (studio.gradientsOn) imports.push(`@import url("${CDN_ADDONS_BASE}gradients.css");`);
-    if (studio.serverSizeOn) imports.push(`@import url("${CDN_ADDONS_BASE}serversize.css");`);
+    const v = getVer();
+    const isV2 = activeVersion === "v2";
+    const imports = [`@import url("${v.coreBase}main.css");`];
+    if (studio.importVencord) imports.push(`@import url("${v.coreBase}vencord.css");`);
+    if (studio.importBD) imports.push(`@import url("${v.coreBase}betterdiscord.css");`);
+    if (studio.gradientsOn) imports.push(`@import url("${v.addonsBase}gradients.css");`);
+    if (studio.serverSizeOn) imports.push(`@import url("${v.addonsBase}serversize.css");`);
 
     const addonVars = [];
     if (studio.gradientsOn) {
@@ -1214,7 +1268,57 @@
       );
     }
 
-    const css = `/**
+    const css = isV2
+      ? `/**
+ * @name Solunar — ${cleanName}
+ * @author ${cleanAuthor}
+ * @version 2.0.0
+ * @description Custom Solunar v2 glassmorphic theme generated via Solunar Studio.
+ * @source https://github.com/solunarofcl/Solunar/tree/v2
+ */
+
+${imports.join("\n")}
+
+:root {
+  /* Palette */
+  --main-color: ${studio.main};
+  --hover-color: ${studio.hover};
+  --success-color: ${preset.success};
+  --danger-color: ${preset.danger};
+
+  /* Wallpaper & Glass */
+  --background-shading-percent: ${studio.shadingPct}%;
+  --background-image: url(${exportImgUrl});
+  --background-position: center;
+  --background-size: cover;
+  --background-attachment: fixed;
+  --background-filter: brightness(${studio.brightness}) contrast(${studio.contrast}) saturate(${studio.saturate});
+  --glass-blur: ${studio.blur}px;
+
+  /* User Popout / Modal */
+  --user-popout-image: var(--background-image);
+  --user-popout-position: var(--background-position);
+  --user-popout-size: var(--background-size);
+  --user-popout-attachment: var(--background-attachment);
+  --user-popout-filter: var(--background-filter);
+
+  --user-modal-image: var(--background-image);
+  --user-modal-position: var(--background-position);
+  --user-modal-size: var(--background-size);
+  --user-modal-attachment: var(--background-attachment);
+  --user-modal-filter: var(--background-filter);
+
+  /* Channels & Typography */
+  --channel-selected-bg: linear-gradient(90deg, ${hexToRgba(studio.main, 0.3)} 0%, ${hexToRgba(studio.main, 0.08)} 100%);
+  --channel-unread: ${studio.unread};
+  --channel-unread-hover: ${studio.unread};
+  --focus-color: var(--main-color);
+  --main-font: ${studio.font};
+  --code-font: Consolas, "gg mono", monospace;
+  --home-icon: ${DEFAULT_HOME_ICON};
+  --home-size: cover;${addonVars.join("\n")}
+}`
+      : `/**
  * @name Solunar — ${cleanName}
  * @author ${cleanAuthor}
  * @version 1.0.0
@@ -1296,15 +1400,19 @@ ${imports.join("\n")}
   }
 
   function renderThemeGallery() {
+    const v = getVer();
+    const isV2 = activeVersion === "v2";
     themeGrid.innerHTML = "";
     THEMES.forEach((t, idx) => {
-      const cdnUrl = `${CDN_THEMES_BASE}${t.file}`;
       const card = document.createElement("article");
       card.className = "theme-card";
       card.dataset.tone = t.tone;
       card.style.setProperty("--card-accent", t.uiAccent);
       card.style.setProperty("--card-swatch", t.uiAccent);
       card.style.setProperty("--card-fg", contrastFg(t.uiAccent));
+
+      const dlHref = isV2 ? `themes/${t.file}` : `${v.rawThemesBase}${t.file}`;
+      const dlAttr = isV2 ? `download="${t.file}"` : 'target="_blank" rel="noopener"';
 
       card.innerHTML = `
         <div class="theme-thumb" role="button" tabindex="0" aria-label="Preview ${t.name} live">
@@ -1328,7 +1436,7 @@ ${imports.join("\n")}
             <button type="button" class="btn btn-sm btn-card-preview">Preview</button>
             <button type="button" class="btn btn-sm btn-glass btn-customize">Customize</button>
             <button type="button" class="btn btn-sm btn-ghost btn-copy-cdn" title="Copy Vencord Online Theme URL">Copy CDN</button>
-            <a class="btn btn-sm btn-ghost" href="themes/${t.file}" download="${t.file}" title="Download ${t.file}" aria-label="Download ${t.file}">
+            <a class="btn btn-sm btn-ghost" href="${dlHref}" ${dlAttr} title="${isV2 ? `Download ${t.file}` : `View ${t.file} (v1)`}" aria-label="Download ${t.file}">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </a>
           </div>
@@ -1356,7 +1464,7 @@ ${imports.join("\n")}
       card.querySelector(".btn-card-preview").addEventListener("click", () => selectAndScroll("preview"));
       card.querySelector(".btn-customize").addEventListener("click", () => selectAndScroll("studio"));
       card.querySelector(".btn-copy-cdn").addEventListener("click", () => {
-        copyText(cdnUrl, `Copied ${t.name} CDN URL`);
+        copyText(`${getVer().themesBase}${t.file}`, `Copied ${t.name} (${activeVersion}) CDN URL`);
       });
 
       themeGrid.appendChild(card);
@@ -1365,9 +1473,11 @@ ${imports.join("\n")}
 
   function renderModules() {
     moduleGrid.innerHTML = "";
-    MODULES.forEach((m) => {
+    getModules().forEach((m) => {
       const tile = document.createElement("div");
       tile.className = "module-tile";
+      const dlAttr = m.downloadable ? "download" : 'target="_blank" rel="noopener"';
+      const dlText = m.downloadable ? "Download" : "Raw v1";
       tile.innerHTML = `
         <div>
           <div class="module-name">${m.name}</div>
@@ -1375,14 +1485,54 @@ ${imports.join("\n")}
         </div>
         <div class="module-btns">
           <button type="button" class="btn btn-sm btn-ghost btn-mod-copy">Copy CDN</button>
-          <a class="btn btn-sm btn-glass" href="${m.localHref}" download>Download</a>
+          <a class="btn btn-sm btn-glass" href="${m.localHref}" ${dlAttr}>${dlText}</a>
         </div>
       `;
       tile.querySelector(".btn-mod-copy").addEventListener("click", () => {
-        copyText(m.cdnUrl, `Copied ${m.name} CDN URL`);
+        copyText(m.cdnUrl, `Copied ${m.name} (${activeVersion}) CDN URL`);
       });
       moduleGrid.appendChild(tile);
     });
+  }
+
+  function setVersion(ver, silent = false) {
+    activeVersion = ver === "v1" ? "v1" : "v2";
+    const v = getVer();
+
+    document.querySelectorAll("[data-version-btn]").forEach((btn) => {
+      const isAct = btn.dataset.versionBtn === activeVersion;
+      btn.classList.toggle("is-active", isAct);
+      btn.setAttribute("aria-pressed", String(isAct));
+    });
+
+    if (brandVersionEl) brandVersionEl.textContent = v.label;
+    if (mobileVersionState) mobileVersionState.textContent = v.mobileLabel;
+    if (heroEyebrowText) heroEyebrowText.textContent = v.eyebrow;
+    if (dcMemberVersionActivity) dcMemberVersionActivity.textContent = v.activity;
+    if (installBuildCmd) installBuildCmd.textContent = v.cloneCmd;
+    if (footerAttribution) footerAttribution.innerHTML = v.footerHtml;
+
+    const currentPreset = THEMES[activeIndex];
+    if (installCdnSample && currentPreset) {
+      installCdnSample.textContent = `${v.themesBase}${currentPreset.file}`;
+    }
+
+    CHANNELS.showcase.messages[0].embed.title = v.embedTitle;
+    renderThemeGallery();
+    filterThemes(activeTone);
+    document.querySelectorAll(".theme-card").forEach((card, idx) => {
+      const isAct = idx === activeIndex;
+      card.classList.toggle("is-active", isAct);
+      const tag = card.querySelector(".theme-active-tag");
+      if (tag) tag.hidden = !isAct;
+    });
+    renderModules();
+    renderChannelMessages(activeChannel);
+    syncPreviewAndCode();
+
+    if (!silent) {
+      showToast(`Switched links & Studio to Solunar ${activeVersion}`);
+    }
   }
 
   function renderStudioPresetOptions() {
@@ -1518,9 +1668,18 @@ ${imports.join("\n")}
       themesCycleBtn.addEventListener("click", () => setAutoCycle(!autoCycle));
     }
 
+    document.querySelectorAll("[data-version-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => setVersion(btn.dataset.versionBtn));
+    });
+    if (mobileVersionToggle) {
+      mobileVersionToggle.addEventListener("click", () => {
+        setVersion(activeVersion === "v2" ? "v1" : "v2");
+      });
+    }
+
     heroCopyCdnBtn.addEventListener("click", () => {
       const t = THEMES[activeIndex];
-      copyText(`${CDN_THEMES_BASE}${t.file}`, `Copied ${t.name} CDN URL`);
+      copyText(`${getVer().themesBase}${t.file}`, `Copied ${t.name} (${activeVersion}) CDN URL`);
     });
 
     // Mobile Menu
@@ -1781,12 +1940,10 @@ ${imports.join("\n")}
 
   // Initialize
   renderDock();
-  renderThemeGallery();
-  renderModules();
   renderStudioPresetOptions();
-  renderChannelMessages(activeChannel);
   initEvents();
   applyPreset(activeIndex, true);
+  setVersion("v2", true);
   updateCycleUI();
   startCycle();
 })();

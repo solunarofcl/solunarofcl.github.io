@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#6b8ec4" id="meta-theme-color" />
-  <meta name="description" content="Solunar is a standalone, customizable glassmorphic theme framework for Discord (Vencord, Vesktop, BetterDiscord) with 32 curated presets and an interactive theme studio." />
-  <title>Solunar — Glassmorphic Discord Theme Framework</title>
+  <meta name="description" content="Solunar v2 is a clean-room glassmorphic theme framework for Discord (Vencord, Vesktop, BetterDiscord) with 32 curated presets, add-ons, and an interactive theme studio." />
+  <title>Solunar — Clean-Room Glassmorphic Discord Theme Framework</title>
   <link rel="icon" type="image/svg+xml" href="icons/solunar-logo.svg" id="site-favicon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,7 +76,7 @@
         </svg>
         <span class="brand-text">
           <span class="brand-name">SOLUNAR</span>
-          <span class="brand-version">v1.0</span>
+          <span class="brand-version" id="brand-version">v2.0</span>
         </span>
       </a>
 
@@ -88,6 +88,11 @@
       </nav>
 
       <div class="nav-controls">
+        <div class="version-switch" role="group" aria-label="Solunar framework version">
+          <button type="button" class="ver-btn is-active" data-version-btn="v2" aria-pressed="true" title="Solunar v2 (Clean-Room)">v2</button>
+          <button type="button" class="ver-btn" data-version-btn="v1" aria-pressed="false" title="Solunar v1 (Legacy)">v1</button>
+        </div>
+
         <div class="nav-theme-pill" aria-label="Active theme switcher">
           <button type="button" class="icon-btn" id="prev-theme" title="Previous theme" aria-label="Previous theme">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -120,6 +125,10 @@
       <a class="mobile-nav-link" href="#themes" data-nav-link="themes">32 Presets</a>
       <a class="mobile-nav-link" href="#studio" data-nav-link="studio">Theme Studio</a>
       <a class="mobile-nav-link" href="#install" data-nav-link="install">Installation</a>
+      <button type="button" class="mobile-nav-link mobile-cycle-row" id="mobile-version-toggle">
+        <span>Framework Version</span>
+        <span id="mobile-version-state">v2 (Clean-Room)</span>
+      </button>
       <button type="button" class="mobile-nav-link mobile-cycle-row" id="mobile-cycle-toggle">
         <span>Auto-Cycle Wallpaper</span>
         <span id="mobile-cycle-state">On</span>
@@ -135,7 +144,7 @@
         <div class="hero-intro">
           <div class="eyebrow-pill">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Vencord &middot; Vesktop &middot; BetterDiscord &middot; Zero ClearVision CDN</span>
+            <span id="hero-eyebrow-text">v2 Clean-Room Glassmorphism &middot; Vencord &middot; Vesktop &middot; BetterDiscord</span>
           </div>
 
           <h1 class="hero-title">
@@ -144,7 +153,7 @@
           </h1>
 
           <p class="hero-subtitle">
-            Solunar is a standalone glassmorphic CSS/SCSS theme framework with adaptive shading, 32 atmospheric presets, and modular addons. Switch any preset below to experience it live.
+            Solunar v2 is a clean-room glassmorphic CSS/SCSS theme framework with zero external dependencies, 32 atmospheric presets, and modular addons. Switch any preset below to experience it live.
           </p>
 
           <div class="hero-actions">
@@ -320,7 +329,7 @@
                 </div>
                 <div class="dc-member-text">
                   <span class="dc-member-name role-accent">frozenofcl</span>
-                  <span class="dc-member-activity">Editing Solunar v1</span>
+                  <span class="dc-member-activity" id="dc-member-version-activity">Building Solunar v2</span>
                 </div>
               </button>
 
@@ -346,7 +355,7 @@
                 </div>
               </button>
 
-              <div class="dc-member-group">ONLINE — 2</div>
+              <div class="dc-member-group">ONLINE — 1</div>
               <button type="button" class="dc-member" data-popout-user="aether">
                 <div class="dc-avatar av-4">
                   <span>A</span>
@@ -399,8 +408,8 @@
           </div>
           <div class="pillar-card">
             <div class="pillar-icon">✦</div>
-            <h3>Zero External Deps</h3>
-            <p>Standalone SCSS core and bundled SVGs — no third-party ClearVision CDN requests.</p>
+            <h3>Clean-Room Core</h3>
+            <p>MIT-licensed <code class="inline">dc()</code> selector core and inline eclipse SVGs — zero ClearVision dependencies.</p>
           </div>
           <div class="pillar-card">
             <div class="pillar-icon">⊞</div>
@@ -461,6 +470,10 @@
             </p>
           </div>
           <div class="studio-head-actions">
+            <div class="version-switch" role="group" aria-label="Studio output version">
+              <button type="button" class="ver-btn is-active" data-version-btn="v2" aria-pressed="true" title="Generate v2 theme using @refs/heads/v2/">v2</button>
+              <button type="button" class="ver-btn" data-version-btn="v1" aria-pressed="false" title="Generate legacy v1 theme using @main/">v1</button>
+            </div>
             <button type="button" class="btn btn-glass btn-sm" id="studio-reset-btn">Reset to Preset</button>
           </div>
         </div>
@@ -763,7 +776,7 @@
               </div>
 
               <div class="codeblock-wrap">
-                <div class="codeblock" id="install-cdn-sample">https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/StarlitBonsai.css</div>
+                <div class="codeblock" id="install-cdn-sample">https://cdn.jsdelivr.net/gh/solunarofcl/Themes@refs/heads/v2/StarlitBonsai.css</div>
                 <button type="button" class="copy-btn" data-copy-target="install-cdn-sample">Copy URL</button>
               </div>
             </div>
@@ -808,7 +821,7 @@ BetterDiscord (macOS): ~/Library/Preferences/BetterDiscord/themes</div>
                 Solunar includes its complete standalone Sass &amp; PostCSS build pipeline so you can inspect selectors or compile customized stylesheets locally.
               </p>
               <div class="codeblock-wrap">
-                <div class="codeblock" id="install-build-cmd">git clone https://github.com/solunarofcl/Solunar.git
+                <div class="codeblock" id="install-build-cmd">git clone -b v2 https://github.com/solunarofcl/Solunar.git
 cd Solunar
 npm install
 npm run build</div>
@@ -838,7 +851,7 @@ npm run build</div>
               </a>
               <a class="repo-row" href="https://github.com/solunarofcl/Assets" target="_blank" rel="noopener">
                 <span class="repo-name">solunarofcl/Assets</span>
-                <span class="repo-role">Wallpapers, SVG icons &amp; previews</span>
+                <span class="repo-role">Wallpapers &amp; eclipse SVGs</span>
               </a>
               <a class="repo-row" href="https://github.com/solunarofcl/Scripts" target="_blank" rel="noopener">
                 <span class="repo-name">solunarofcl/Scripts</span>
@@ -865,7 +878,11 @@ npm run build</div>
               </div>
               <div class="var-mini-row">
                 <code class="inline">--background-filter</code>
-                <span>CSS filter chain (brightness, contrast, saturate, blur)</span>
+                <span>CSS filter chain (brightness, contrast, saturate)</span>
+              </div>
+              <div class="var-mini-row">
+                <code class="inline">--glass-blur</code>
+                <span>Frosted glass blur depth across panels, modals &amp; popouts</span>
               </div>
               <div class="var-mini-row">
                 <code class="inline">--background-shading-percent</code>
@@ -910,10 +927,10 @@ npm run build</div>
             <path d="M743-380q-20-5-39.5-11T665-405q8-18 11.5-36.5T680-480q0-83-58.5-141.5T480-680q-20 0-38.5 3.5T405-665q-8-19-13.5-38T381-742q24-9 49-13.5t51-4.5q117 0 198.5 81.5T761-480q0 26-4.5 51T743-380Z" fill="url(#ftrSunGrad)"/>
           </g>
         </svg>
-        <span>
-          <strong>Solunar</strong> by <a href="https://github.com/frozenofcl" target="_blank" rel="noopener">frozenofcl</a> &middot;
-          MIT License &middot; Core adapted from
-          <a href="https://github.com/ClearVision/ClearVision-v7" target="_blank" rel="noopener">ClearVision v7</a> (Apache-2.0)
+        <span id="footer-attribution">
+          <strong>Solunar v2</strong> by <a href="https://github.com/frozenofcl" target="_blank" rel="noopener">frozenofcl</a> &middot;
+          Clean-room MIT License &middot;
+          <a href="https://github.com/solunarofcl/Solunar/tree/v2" target="_blank" rel="noopener">v2 Branch</a>
         </span>
       </div>
       <div class="footer-right">
