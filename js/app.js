@@ -1,7 +1,7 @@
 (() => {
-  const CDN_THEMES_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@v2/";
-  const CDN_CORE_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@v2/theme/";
-  const CDN_ADDONS_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Addons@v2/";
+  const CDN_THEMES_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@refs/heads/v2/";
+  const CDN_CORE_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@refs/heads/v2/theme/";
+  const CDN_ADDONS_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Addons@refs/heads/v2/";
   const ASSETS_IMG_BASE = "https://raw.githubusercontent.com/solunarofcl/Assets/main/images/";
 
   const THEMES = [

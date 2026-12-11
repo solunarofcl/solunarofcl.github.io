@@ -6,8 +6,8 @@
  * @source https://github.com/solunarofcl/Themes
  */
 
-@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@v2/theme/main.css");
-@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@v2/theme/vencord.css");
+@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@refs/heads/v2/theme/main.css");
+@import url("https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@refs/heads/v2/theme/vencord.css");
 
 :root {
   /* Palette */
