@@ -9,26 +9,6 @@
 
   const THEMES = [
     {
-      id: "WingsofSilence",
-      name: "Wings of Silence",
-      file: "WingsofSilence.css",
-      imageName: "WingsofSilence.png",
-      image: "images/WingsofSilence.png",
-      tone: "mono",
-      uiAccent: "#8f96a3",
-      uiHover: "#6e7582",
-      main: "#53565A",
-      hover: "#3a3d40",
-      unread: "#9ca3af",
-      success: "#43b581",
-      danger: "#ff0000",
-      brightness: 1.0,
-      contrast: 1.0,
-      saturate: 1.0,
-      blur: 8,
-      desc: "Minimalist dark-slate glass with crisp monochrome silhouette contrast."
-    },
-    {
       id: "StarlitBonsai",
       name: "Starlit Bonsai",
       file: "StarlitBonsai.css",
@@ -207,6 +187,466 @@
       saturate: 1.1,
       blur: 10,
       desc: "Electric cobalt storm clouds colliding with violet-white lightning."
+    },
+    {
+      id: "CelestialSpires",
+      name: "Celestial Spires",
+      file: "CelestialSpires.css",
+      imageName: "CelestialSpires.jpg",
+      image: "images/CelestialSpires.jpg",
+      tone: "cosmic",
+      uiAccent: "#4a9cf2",
+      uiHover: "#317bc9",
+      main: "#4a9cf2",
+      hover: "#317bc9",
+      unread: "#8cc5ff",
+      success: "#47bd96",
+      danger: "#e05a6d",
+      brightness: 0.86,
+      contrast: 1.06,
+      saturate: 1.12,
+      blur: 10,
+      desc: "Floating sky citadels above sunlit indigo clouds and golden starlight."
+    },
+    {
+      id: "LavenderSilhouette",
+      name: "Lavender Silhouette",
+      file: "LavenderSilhouette.css",
+      imageName: "LavenderSilhouette.jpg",
+      image: "images/LavenderSilhouette.jpg",
+      tone: "vivid",
+      uiAccent: "#9c8ae0",
+      uiHover: "#7866bd",
+      main: "#8c79c8",
+      hover: "#6b59a8",
+      unread: "#c4b5f5",
+      success: "#59bf96",
+      danger: "#e05c7a",
+      brightness: 0.8,
+      contrast: 1.06,
+      saturate: 1.08,
+      blur: 10,
+      desc: "Minimalist lilac anime portrait framed in deep violet-indigo shadow."
+    },
+    {
+      id: "IridescentGlass",
+      name: "Iridescent Glass",
+      file: "IridescentGlass.css",
+      imageName: "IridescentGlass.jpg",
+      image: "images/IridescentGlass.jpg",
+      tone: "cosmic",
+      uiAccent: "#769ed9",
+      uiHover: "#567cb5",
+      main: "#648bc6",
+      hover: "#496ea6",
+      unread: "#9cc0f2",
+      success: "#4fb891",
+      danger: "#d95b6c",
+      brightness: 0.78,
+      contrast: 1.06,
+      saturate: 1.06,
+      blur: 11,
+      desc: "Luminous silver-azure glass arcs glowing across frosted pearl light."
+    },
+    {
+      id: "AuroraNebula",
+      name: "Aurora Nebula",
+      file: "AuroraNebula.css",
+      imageName: "AuroraNebula.jpg",
+      image: "images/AuroraNebula.jpg",
+      tone: "cosmic",
+      uiAccent: "#24bdb1",
+      uiHover: "#189188",
+      main: "#1fa89e",
+      hover: "#158078",
+      unread: "#6be3d7",
+      success: "#4ec98c",
+      danger: "#de5966",
+      brightness: 0.86,
+      contrast: 1.08,
+      saturate: 1.14,
+      blur: 10,
+      desc: "Jade-emerald and turquoise cosmic dust billowing through deep space."
+    },
+    {
+      id: "SolsticePine",
+      name: "Solstice Pine",
+      file: "SolsticePine.css",
+      imageName: "SolsticePine.jpg",
+      image: "images/SolsticePine.jpg",
+      tone: "cosmic",
+      uiAccent: "#d9aa64",
+      uiHover: "#b38645",
+      main: "#cfa05b",
+      hover: "#a87d3e",
+      unread: "#f5d396",
+      success: "#53b888",
+      danger: "#d6565a",
+      brightness: 0.96,
+      contrast: 1.06,
+      saturate: 1.08,
+      blur: 10,
+      desc: "Lone golden-lit evergreen glowing on a quiet midnight snow ridge."
+    },
+    {
+      id: "ScarletHighlands",
+      name: "Scarlet Highlands",
+      file: "ScarletHighlands.css",
+      imageName: "ScarletHighlands.jpg",
+      image: "images/ScarletHighlands.jpg",
+      tone: "vivid",
+      uiAccent: "#d93846",
+      uiHover: "#ad232f",
+      main: "#c92a38",
+      hover: "#9c1b26",
+      unread: "#f26b77",
+      success: "#4fb587",
+      danger: "#eb4452",
+      brightness: 0.9,
+      contrast: 1.1,
+      saturate: 1.14,
+      blur: 10,
+      desc: "Crimson autumn foliage winding beside a glacier valley and slate peaks."
+    },
+    {
+      id: "SolarNebula",
+      name: "Solar Nebula",
+      file: "SolarNebula.css",
+      imageName: "SolarNebula.jpg",
+      image: "images/SolarNebula.jpg",
+      tone: "vivid",
+      uiAccent: "#f28852",
+      uiHover: "#cc6533",
+      main: "#ec7b44",
+      hover: "#c25c2b",
+      unread: "#ffb17a",
+      success: "#54bd8a",
+      danger: "#e6535c",
+      brightness: 0.88,
+      contrast: 1.08,
+      saturate: 1.14,
+      blur: 10,
+      desc: "Ember-gold and violet-blue galactic clouds colliding across deep space."
+    },
+    {
+      id: "CeruleanDrift",
+      name: "Cerulean Drift",
+      file: "CeruleanDrift.css",
+      imageName: "CeruleanDrift.jpg",
+      image: "images/CeruleanDrift.jpg",
+      tone: "cosmic",
+      uiAccent: "#54aff5",
+      uiHover: "#3389cf",
+      main: "#3b9ae8",
+      hover: "#2678bd",
+      unread: "#8fd0ff",
+      success: "#46bd8e",
+      danger: "#e86472",
+      brightness: 0.76,
+      contrast: 1.06,
+      saturate: 1.08,
+      blur: 11,
+      desc: "Bioluminescent coral-tinted jellyfish drifting through bright cerulean blue."
+    },
+    {
+      id: "CrimsonStealth",
+      name: "Crimson Stealth",
+      file: "CrimsonStealth.css",
+      imageName: "CrimsonStealth.jpg",
+      image: "images/CrimsonStealth.jpg",
+      tone: "mono",
+      uiAccent: "#c92830",
+      uiHover: "#9c1920",
+      main: "#a8181f",
+      hover: "#7d0f15",
+      unread: "#eb4d55",
+      success: "#4fb37c",
+      danger: "#f0353e",
+      brightness: 1.06,
+      contrast: 1.12,
+      saturate: 1.12,
+      blur: 9,
+      desc: "Stealth dragon emblem etched in blood crimson over pitch-black obsidian."
+    },
+    {
+      id: "RosewoodHorizon",
+      name: "Rosewood Horizon",
+      file: "RosewoodHorizon.css",
+      imageName: "RosewoodHorizon.jpg",
+      image: "images/RosewoodHorizon.jpg",
+      tone: "vivid",
+      uiAccent: "#f07390",
+      uiHover: "#c9536e",
+      main: "#e66885",
+      hover: "#bf4964",
+      unread: "#ffa3b8",
+      success: "#59bd92",
+      danger: "#f04f62",
+      brightness: 0.84,
+      contrast: 1.06,
+      saturate: 1.1,
+      blur: 10,
+      desc: "Heart-crowned silhouette tree bathed in dusty coral-rose twilight."
+    },
+    {
+      id: "NeonMultiverse",
+      name: "Neon Multiverse",
+      file: "NeonMultiverse.css",
+      imageName: "NeonMultiverse.jpg",
+      image: "images/NeonMultiverse.jpg",
+      tone: "vivid",
+      uiAccent: "#e8486e",
+      uiHover: "#bd2c4e",
+      main: "#d6365c",
+      hover: "#ab2243",
+      unread: "#ff7597",
+      success: "#47c49a",
+      danger: "#f54257",
+      brightness: 0.82,
+      contrast: 1.08,
+      saturate: 1.12,
+      blur: 10,
+      desc: "Neon magenta-crimson leap across a holographic cyan skyline."
+    },
+    {
+      id: "TwilightDunes",
+      name: "Twilight Dunes",
+      file: "TwilightDunes.css",
+      imageName: "TwilightDunes.jpg",
+      image: "images/TwilightDunes.jpg",
+      tone: "mono",
+      uiAccent: "#a8849a",
+      uiHover: "#856378",
+      main: "#8f6d82",
+      hover: "#6e4f63",
+      unread: "#d1afc4",
+      success: "#5cb38a",
+      danger: "#cf5b6c",
+      brightness: 0.88,
+      contrast: 1.06,
+      saturate: 1.04,
+      blur: 10,
+      desc: "Minimalist rolling dusk hills and pale moon mirrored in glassy water."
+    },
+    {
+      id: "AzureBreeze",
+      name: "Azure Breeze",
+      file: "AzureBreeze.css",
+      imageName: "AzureBreeze.jpg",
+      image: "images/AzureBreeze.jpg",
+      tone: "cosmic",
+      uiAccent: "#3aaaf2",
+      uiHover: "#2387c9",
+      main: "#2a9de8",
+      hover: "#1b7bbd",
+      unread: "#78ccff",
+      success: "#47bf8f",
+      danger: "#e0556a",
+      brightness: 0.82,
+      contrast: 1.06,
+      saturate: 1.1,
+      blur: 10,
+      desc: "Radiant azure wind-swept sky lit by drifting golden paper lanterns."
+    },
+    {
+      id: "PrismaticPeaks",
+      name: "Prismatic Peaks",
+      file: "PrismaticPeaks.css",
+      imageName: "PrismaticPeaks.jpg",
+      image: "images/PrismaticPeaks.jpg",
+      tone: "vivid",
+      uiAccent: "#f5788d",
+      uiHover: "#cf556a",
+      main: "#f06c82",
+      hover: "#c94d62",
+      unread: "#ffa3b2",
+      success: "#3bb59c",
+      danger: "#f04d63",
+      brightness: 0.8,
+      contrast: 1.06,
+      saturate: 1.08,
+      blur: 10,
+      desc: "Layered teal and amethyst mountain ridges under a coral-gold sunrise."
+    },
+    {
+      id: "AbyssalWaves",
+      name: "Abyssal Waves",
+      file: "AbyssalWaves.css",
+      imageName: "AbyssalWaves.jpg",
+      image: "images/AbyssalWaves.jpg",
+      tone: "cosmic",
+      uiAccent: "#476ff5",
+      uiHover: "#2c50cf",
+      main: "#305bf0",
+      hover: "#1e41bf",
+      unread: "#7899ff",
+      success: "#47bf93",
+      danger: "#e3546e",
+      brightness: 1.02,
+      contrast: 1.1,
+      saturate: 1.15,
+      blur: 9,
+      desc: "Electric cobalt waves rippling beneath a dark star-dusted night sky."
+    },
+    {
+      id: "CobaltPrism",
+      name: "Cobalt Prism",
+      file: "CobaltPrism.css",
+      imageName: "CobaltPrism.jpg",
+      image: "images/CobaltPrism.jpg",
+      tone: "cosmic",
+      uiAccent: "#4b79ff",
+      uiHover: "#2f5ad6",
+      main: "#3869f5",
+      hover: "#234bc4",
+      unread: "#82a4ff",
+      success: "#46bf96",
+      danger: "#e65070",
+      brightness: 0.94,
+      contrast: 1.08,
+      saturate: 1.12,
+      blur: 10,
+      desc: "Sculpted midnight geometry rim-lit in electric cobalt and violet glow."
+    },
+    {
+      id: "MidnightStarfield",
+      name: "Midnight Starfield",
+      file: "MidnightStarfield.css",
+      imageName: "MidnightStarfield.jpg",
+      image: "images/MidnightStarfield.jpg",
+      tone: "cosmic",
+      uiAccent: "#6173db",
+      uiHover: "#4454b5",
+      main: "#4c5ec7",
+      hover: "#34449e",
+      unread: "#93a4ff",
+      success: "#4bb88f",
+      danger: "#db566e",
+      brightness: 1.02,
+      contrast: 1.08,
+      saturate: 1.12,
+      blur: 9,
+      desc: "Deep indigo cosmos dusted with sharp silver-blue starlight."
+    },
+    {
+      id: "AstralAstrolabe",
+      name: "Astral Astrolabe",
+      file: "AstralAstrolabe.css",
+      imageName: "AstralAstrolabe.jpg",
+      image: "images/AstralAstrolabe.jpg",
+      tone: "mono",
+      uiAccent: "#a1b0cc",
+      uiHover: "#7b89a6",
+      main: "#8c9bb8",
+      hover: "#687691",
+      unread: "#dce4f5",
+      success: "#59b38b",
+      danger: "#cf5763",
+      brightness: 1.08,
+      contrast: 1.15,
+      saturate: 1,
+      blur: 8,
+      desc: "Fine silver celestial star-chart geometry against pure obsidian void."
+    },
+    {
+      id: "VaporwaveSunset",
+      name: "Vaporwave Sunset",
+      file: "VaporwaveSunset.css",
+      imageName: "VaporwaveSunset.jpg",
+      image: "images/VaporwaveSunset.jpg",
+      tone: "vivid",
+      uiAccent: "#ff4785",
+      uiHover: "#cf2962",
+      main: "#f53878",
+      hover: "#c72059",
+      unread: "#ff85ad",
+      success: "#4bc99c",
+      danger: "#ff3d57",
+      brightness: 0.88,
+      contrast: 1.08,
+      saturate: 1.14,
+      blur: 10,
+      desc: "Neon magenta-amber retro sun sinking behind silhouetted island palms."
+    },
+    {
+      id: "HydroSanctuary",
+      name: "Hydro Sanctuary",
+      file: "HydroSanctuary.css",
+      imageName: "HydroSanctuary.jpg",
+      image: "images/HydroSanctuary.jpg",
+      tone: "cosmic",
+      uiAccent: "#5bc1eb",
+      uiHover: "#3b9cc7",
+      main: "#4cb4e0",
+      hover: "#318fb8",
+      unread: "#94dcfa",
+      success: "#4cc499",
+      danger: "#e35d6e",
+      brightness: 0.82,
+      contrast: 1.06,
+      saturate: 1.1,
+      blur: 10,
+      desc: "Translucent aqua-cyan currents and glowing ocean bubbles in serene depth."
+    },
+    {
+      id: "IvoryDaisy",
+      name: "Ivory Daisy",
+      file: "IvoryDaisy.css",
+      imageName: "IvoryDaisy.jpg",
+      image: "images/IvoryDaisy.jpg",
+      tone: "mono",
+      uiAccent: "#de9959",
+      uiHover: "#b5753b",
+      main: "#d48f50",
+      hover: "#ad6e36",
+      unread: "#f5c18e",
+      success: "#56ad7e",
+      danger: "#cf5955",
+      brightness: 0.74,
+      contrast: 1.05,
+      saturate: 1.04,
+      blur: 12,
+      desc: "Soft ivory-white daisy petals with warm amber cores in frosted light."
+    },
+    {
+      id: "CeruleanBloom",
+      name: "Cerulean Bloom",
+      file: "CeruleanBloom.css",
+      imageName: "CeruleanBloom.jpg",
+      image: "images/CeruleanBloom.jpg",
+      tone: "cosmic",
+      uiAccent: "#3390e3",
+      uiHover: "#1c6eb8",
+      main: "#1f7fd6",
+      hover: "#145fa3",
+      unread: "#6ebaf7",
+      success: "#47bd90",
+      danger: "#de5468",
+      brightness: 0.8,
+      contrast: 1.06,
+      saturate: 1.08,
+      blur: 11,
+      desc: "Sculpted sapphire and ice-blue silk ribbons layered in clean light."
+    },
+    {
+      id: "LunarAscent",
+      name: "Lunar Ascent",
+      file: "LunarAscent.css",
+      imageName: "LunarAscent.jpg",
+      image: "images/LunarAscent.jpg",
+      tone: "cosmic",
+      uiAccent: "#4e80e0",
+      uiHover: "#325eb5",
+      main: "#3b6fd4",
+      hover: "#2751a6",
+      unread: "#87b0ff",
+      success: "#4bb88e",
+      danger: "#de596a",
+      brightness: 0.86,
+      contrast: 1.06,
+      saturate: 1.08,
+      blur: 10,
+      desc: "Full moon rising beside a snow-dusted blue peak at cobalt twilight."
     }
   ];
 
@@ -257,7 +697,7 @@
           text: "Welcome to Solunar — a standalone glassmorphic theme framework built for Vencord, Vesktop, and BetterDiscord with zero ClearVision CDN dependencies.",
           embed: {
             title: "Solunar Framework v1.0",
-            desc: "Switch any of the 10 presets above, toggle Dark / Darker / Midnight / Light shading, or open the Studio below to export your own .theme.css."
+            desc: "Switch any of the 32 presets above, toggle Dark / Darker / Midnight / Light shading, or open the Studio below to export your own .theme.css."
           },
           reactions: [
             { emoji: "🌙", count: 24, active: true },
@@ -286,7 +726,7 @@
           initial: "F",
           time: "Yesterday at 19:05",
           accentAuthor: true,
-          text: "All 10 presets, add-ons, and wallpapers are now cleanly organized under github.com/solunarofcl for fast jsDelivr Online Theme imports.",
+          text: "All 32 presets, add-ons, and wallpapers are now cleanly organized under github.com/solunarofcl for fast jsDelivr Online Theme imports.",
           embed: {
             title: "Online Theme CDN Ready",
             desc: "Paste any preset link from the gallery into Vencord Settings → Themes → Online Themes to stay automatically updated."
@@ -318,7 +758,7 @@
       handle: "@frozenofcl · Solunar Org",
       initial: "F",
       avatarClass: "av-1",
-      bio: "Creator of Solunar. Standalone glassmorphic Discord CSS framework & 10 curated atmospheric themes."
+      bio: "Creator of Solunar. Standalone glassmorphic Discord CSS framework & 32 curated atmospheric themes."
     },
     luna: {
       name: "luna.css",
@@ -344,7 +784,7 @@
   };
 
   const CYCLE_MS = 8500;
-  let activeIndex = 1; // Start on Starlit Bonsai
+  let activeIndex = 0; // Start on Starlit Bonsai
   let autoCycle = true;
   let cycleTimer = null;
   let activeLayer = "a";
@@ -661,7 +1101,7 @@
   }
 
   function syncStudioInputs() {
-    const preset = THEMES.find((x) => x.id === studio.presetId) || THEMES[1];
+    const preset = THEMES.find((x) => x.id === studio.presetId) || THEMES[0];
     stPreset.value = studio.presetId;
     stName.value = studio.name;
     stAuthor.value = studio.author;
@@ -702,7 +1142,7 @@
   }
 
   function syncPreviewAndCode() {
-    const preset = THEMES.find((x) => x.id === studio.presetId) || THEMES[1];
+    const preset = THEMES.find((x) => x.id === studio.presetId) || THEMES[0];
     const safeCustomUrl = sanitizeBgUrl(studio.bgUrl);
     const previewImgUrl = safeCustomUrl || preset.image;
     const resolvedPreviewImg = new URL(previewImgUrl, window.location.href).href;
@@ -719,16 +1159,15 @@
 
     // Live CSS Variables on both Discord previews
     const rootStyle = document.documentElement.style;
-    const displayAccent = studio.main.toLowerCase() === "#53565a" ? "#8f96a3" : studio.main;
-    rootStyle.setProperty("--pv-main", displayAccent);
+    rootStyle.setProperty("--pv-main", studio.main);
     rootStyle.setProperty("--pv-hover", studio.hover);
-    rootStyle.setProperty("--pv-main-fg", contrastFg(displayAccent));
+    rootStyle.setProperty("--pv-main-fg", contrastFg(studio.main));
     rootStyle.setProperty("--pv-unread", studio.unread);
     rootStyle.setProperty("--pv-bg-url", `url("${resolvedPreviewImg}")`);
     if (discordWallpaper) discordWallpaper.style.backgroundImage = `url("${resolvedPreviewImg}")`;
     if (studioMiniBg) studioMiniBg.style.backgroundImage = `url("${resolvedPreviewImg}")`;
     if (dcPopoutBanner) dcPopoutBanner.style.backgroundImage = `url("${resolvedPreviewImg}")`;
-    updateLogoTheme(displayAccent);
+    updateLogoTheme(studio.main);
     rootStyle.setProperty(
       "--pv-filter",
       `brightness(${studio.brightness}) contrast(${studio.contrast}) saturate(${studio.saturate})`
