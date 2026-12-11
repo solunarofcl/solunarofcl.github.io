@@ -1,137 +1,532 @@
 (() => {
-  const CDN_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/";
+  const CDN_THEMES_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/";
+  const CDN_CORE_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Solunar@main/theme/";
+  const CDN_ADDONS_BASE = "https://cdn.jsdelivr.net/gh/solunarofcl/Addons@main/";
+  const ASSETS_IMG_BASE = "https://raw.githubusercontent.com/solunarofcl/Assets/main/images/";
+
+  const DEFAULT_HOME_ICON =
+    'url("data:image/svg+xml,%3Csvg%20fill%3D%22%23FFFFFF%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M19.3529746%2C6.6495336%20C19.3529746%2C6.6495336%2021.7924662%2C11.032553%2021.7924662%2C16.4386778%20C21.7924662%2C16.4386778%2020.3621857%2C18.8861333%2016.6198358%2C19%20C16.6198358%2C19%2016.0157664%2C18.2739306%2015.5092969%2C17.6373278%20C17.7346108%2C17.0185167%2018.5728524%2C15.6375445%2018.5728524%2C15.6375445%20C17.8725385%2C16.0926723%2017.2128913%2C16.4095334%2016.6186497%2C16.6343862%20C15.7732914%2C16.9825945%2014.9499608%2C17.2169361%2014.1559442%2C17.3623195%20C12.5348692%2C17.6612195%2011.0420637%2C17.5885278%209.76496094%2C17.353%20C8.80200819%2C17.1749139%207.96241098%2C16.90465%207.27836377%2C16.6304889%20C6.88965823%2C16.4829028%206.47248601%2C16.2926167%206.03362491%2C16.0521751%20C5.97804714%2C16.0221834%205.92518047%2C15.9937167%205.87638047%2C15.9660973%20C5.85079436%2C15.951864%205.82639436%2C15.9389862%205.80199436%2C15.9240751%20C5.49970548%2C15.7519195%205.33466659%2C15.6375445%205.33466659%2C15.6375445%20C5.33466659%2C15.6375445%206.14884713%2C16.9797139%208.30350264%2C17.6117417%20C7.79296654%2C18.2537667%207.17279989%2C19%207.17279989%2C19%20C3.43044997%2C18.8861333%202%2C16.4386778%202%2C16.4386778%20C2%2C11.032553%204.43813606%2C6.6495336%204.43813606%2C6.6495336%20C6.87881378%2C4.8285142%209.19088318%2C4.88612531%209.19088318%2C4.88612531%20L9.3655804%2C5.08386697%20C6.30863324%2C5.95328639%204.91766383%2C7.29155859%204.91766383%2C7.29155859%20C4.91766383%2C7.29155859%205.28196937%2C7.0822947%205.92365547%2C6.81152249%20C7.74298043%2C6.01903084%209.17597207%2C5.80570029%209.76902761%2C5.7489364%20C9.8639165%2C5.73538084%209.95728038%2C5.72097807%2010.0535248%2C5.70877807%20C11.0950998%2C5.5781364%2012.2517276%2C5.5415364%2013.4801998%2C5.67844751%20C15.0892442%2C5.85856695%2016.8231691%2C6.33656972%2018.5850524%2C7.29155859%20C18.5850524%2C7.29155859%2017.2537274%2C6.02580861%2014.3633442%2C5.15621974%20L14.6003969%2C4.88612531%20C14.6003969%2C4.88612531%2016.9136525%2C4.8285142%2019.3529746%2C6.6495336%20Z%20M14.9835861%2C14.854549%20C15.9424722%2C14.854549%2016.7185277%2C14.0222379%2016.7185277%2C12.9948963%20C16.7185277%2C11.9684018%2015.9424722%2C11.1359213%2014.9835861%2C11.1359213%20C14.0260555%2C11.1359213%2013.25%2C11.9684018%2013.25%2C12.9948963%20C13.25%2C14.0222379%2014.0260555%2C14.854549%2014.9835861%2C14.854549%20Z%20M8.73511107%2C14.854549%20C9.69264161%2C14.854549%2010.4686971%2C14.0222379%2010.4686971%2C12.9948963%20C10.4686971%2C11.9684018%209.69264161%2C11.1359213%208.73511107%2C11.1359213%20C7.77605554%2C11.1359213%207%2C11.9684018%207%2C12.9948963%20C7%2C14.0222379%207.77605554%2C14.854549%208.73511107%2C14.854549%20Z%22/%3E%3C/svg%3E")';
 
   const THEMES = [
     {
       id: "WingsofSilence",
       name: "Wings of Silence",
       file: "WingsofSilence.css",
+      imageName: "WingsofSilence.png",
       image: "images/WingsofSilence.png",
-      accent: "#8f96a3",
-      accentHover: "#6e7582",
-      swatch: "#53565A",
+      tone: "mono",
+      uiAccent: "#8f96a3",
+      uiHover: "#6e7582",
+      main: "#53565A",
+      hover: "#3a3d40",
+      unread: "#9ca3af",
+      success: "#43b581",
+      danger: "#ff0000",
+      brightness: 1.0,
+      contrast: 1.0,
+      saturate: 1.0,
+      blur: 8,
       desc: "Minimalist dark-slate glass with crisp monochrome silhouette contrast."
     },
     {
       id: "StarlitBonsai",
       name: "Starlit Bonsai",
       file: "StarlitBonsai.css",
+      imageName: "StarlitBonsai.jpg",
       image: "images/StarlitBonsai.jpg",
-      accent: "#6b8ec4",
-      accentHover: "#4f70a6",
-      swatch: "#6b8ec4",
+      tone: "cosmic",
+      uiAccent: "#6b8ec4",
+      uiHover: "#4f70a6",
+      main: "#6b8ec4",
+      hover: "#4f70a6",
+      unread: "#8eb0e3",
+      success: "#48b88a",
+      danger: "#d9535f",
+      brightness: 0.95,
+      contrast: 1.06,
+      saturate: 1.1,
+      blur: 10,
       desc: "Deep indigo Milky Way sky over a calm bonsai rock reflection."
     },
     {
       id: "ObsidianPeak",
       name: "Obsidian Peak",
       file: "ObsidianPeak.css",
+      imageName: "ObsidianPeak.jpg",
       image: "images/ObsidianPeak.jpg",
-      accent: "#9aa1ad",
-      accentHover: "#757c87",
-      swatch: "#7d838e",
-      desc: "Stark monochrome mountain peak rising over dark sand dunes."
+      tone: "mono",
+      uiAccent: "#9aa1ad",
+      uiHover: "#757c87",
+      main: "#7d838e",
+      hover: "#5c616b",
+      unread: "#f0f2f5",
+      success: "#5ea882",
+      danger: "#c94b4b",
+      brightness: 0.9,
+      contrast: 1.08,
+      saturate: 0,
+      blur: 10,
+      desc: "Stark monochrome mountain peak rising above rippled obsidian sand dunes."
     },
     {
       id: "GoldenMirage",
       name: "Golden Mirage",
       file: "GoldenMirage.css",
+      imageName: "GoldenMirage.jpg",
       image: "images/GoldenMirage.jpg",
-      accent: "#c99b52",
-      accentHover: "#a87e3b",
-      swatch: "#c99b52",
+      tone: "vivid",
+      uiAccent: "#c99b52",
+      uiHover: "#a87e3b",
+      main: "#c99b52",
+      hover: "#a87e3b",
+      unread: "#f0ca86",
+      success: "#5ca676",
+      danger: "#c9524b",
+      brightness: 0.76,
+      contrast: 1.05,
+      saturate: 1.06,
+      blur: 10,
       desc: "Warm desert sand dunes reflected in a golden oasis lake."
     },
     {
       id: "EmeraldBloom",
       name: "Emerald Bloom",
       file: "EmeraldBloom.css",
+      imageName: "EmeraldBloom.jpg",
       image: "images/EmeraldBloom.jpg",
-      accent: "#4ca366",
-      accentHover: "#367d4c",
-      swatch: "#4ca366",
+      tone: "vivid",
+      uiAccent: "#4ca366",
+      uiHover: "#367d4c",
+      main: "#4ca366",
+      hover: "#367d4c",
+      unread: "#76c98e",
+      success: "#62c47c",
+      danger: "#d45555",
+      brightness: 0.88,
+      contrast: 1.08,
+      saturate: 1.12,
+      blur: 10,
       desc: "Luminous jade-emerald flower emerging from deep botanical shadow."
     },
     {
       id: "VioletTempest",
       name: "Violet Tempest",
       file: "VioletTempest.css",
+      imageName: "VioletTempest.jpg",
       image: "images/VioletTempest.jpg",
-      accent: "#a668a3",
-      accentHover: "#844d81",
-      swatch: "#a668a3",
+      tone: "cosmic",
+      uiAccent: "#a668a3",
+      uiHover: "#844d81",
+      main: "#a668a3",
+      hover: "#844d81",
+      unread: "#d194ce",
+      success: "#54b88e",
+      danger: "#e05375",
+      brightness: 0.9,
+      contrast: 1.08,
+      saturate: 1.14,
+      blur: 10,
       desc: "Violet-orchid lightning arcing across towering midnight storm clouds."
     },
     {
       id: "NocturneLily",
       name: "Nocturne Lily",
       file: "NocturneLily.css",
+      imageName: "NocturneLily.jpg",
       image: "images/NocturneLily.jpg",
-      accent: "#d9467f",
-      accentHover: "#b03063",
-      swatch: "#d9467f",
+      tone: "vivid",
+      uiAccent: "#d9467f",
+      uiHover: "#b03063",
+      main: "#d9467f",
+      hover: "#b03063",
+      unread: "#f27aa8",
+      success: "#54bd8c",
+      danger: "#f05265",
+      brightness: 0.86,
+      contrast: 1.08,
+      saturate: 1.14,
+      blur: 10,
       desc: "Dew-kissed magenta-orchid lily glowing against obsidian black."
     },
     {
       id: "CrimsonRose",
       name: "Crimson Rose",
       file: "CrimsonRose.css",
+      imageName: "CrimsonRose.jpg",
       image: "images/CrimsonRose.jpg",
-      accent: "#d43345",
-      accentHover: "#a8202f",
-      swatch: "#b51d2e",
+      tone: "vivid",
+      uiAccent: "#d43345",
+      uiHover: "#a8202f",
+      main: "#b51d2e",
+      hover: "#8c1422",
+      unread: "#df5464",
+      success: "#54ad7d",
+      danger: "#e63946",
+      brightness: 0.92,
+      contrast: 1.12,
+      saturate: 1.15,
+      blur: 10,
       desc: "Selective-color blood-crimson rose against matte noir monochrome."
     },
     {
       id: "LunarDunes",
       name: "Lunar Dunes",
       file: "LunarDunes.css",
+      imageName: "LunarDunes.jpg",
       image: "images/LunarDunes.jpg",
-      accent: "#b59b9e",
-      accentHover: "#8f777a",
-      swatch: "#9e8688",
+      tone: "mono",
+      uiAccent: "#b59b9e",
+      uiHover: "#8f777a",
+      main: "#9e8688",
+      hover: "#7d6769",
+      unread: "#d9c0c2",
+      success: "#63ab84",
+      danger: "#cc5c62",
+      brightness: 0.74,
+      contrast: 1.06,
+      saturate: 0.95,
+      blur: 12,
       desc: "Pale full moon suspended over charcoal and blush-taupe dunes."
     },
     {
       id: "CobaltStorm",
       name: "Cobalt Storm",
       file: "CobaltStorm.css",
+      imageName: "CobaltStorm.jpg",
       image: "images/CobaltStorm.jpg",
-      accent: "#1f87d6",
-      accentHover: "#1667a8",
-      swatch: "#1f87d6",
+      tone: "cosmic",
+      uiAccent: "#1f87d6",
+      uiHover: "#1667a8",
+      main: "#1f87d6",
+      hover: "#1667a8",
+      unread: "#56b5f5",
+      success: "#46bd8e",
+      danger: "#d9526b",
+      brightness: 0.82,
+      contrast: 1.08,
+      saturate: 1.1,
+      blur: 10,
       desc: "Electric cobalt storm clouds colliding with violet-white lightning."
     }
   ];
 
+  const MODULES = [
+    {
+      name: "theme/main.css",
+      localHref: "theme/main.css",
+      cdnUrl: `${CDN_CORE_BASE}main.css`,
+      desc: "Core glassmorphism & Discord layout"
+    },
+    {
+      name: "theme/vencord.css",
+      localHref: "theme/vencord.css",
+      cdnUrl: `${CDN_CORE_BASE}vencord.css`,
+      desc: "Vencord plugins & settings styling"
+    },
+    {
+      name: "theme/betterdiscord.css",
+      localHref: "theme/betterdiscord.css",
+      cdnUrl: `${CDN_CORE_BASE}betterdiscord.css`,
+      desc: "BetterDiscord store & addon cards"
+    },
+    {
+      name: "addons/gradients.css",
+      localHref: "addons/gradients.css",
+      cdnUrl: `${CDN_ADDONS_BASE}gradients.css`,
+      desc: "Optional gradient accent addon"
+    },
+    {
+      name: "addons/serversize.css",
+      localHref: "addons/serversize.css",
+      cdnUrl: `${CDN_ADDONS_BASE}serversize.css`,
+      desc: "Optional custom server icon sizing"
+    }
+  ];
+
+  const CHANNELS = {
+    showcase: {
+      topic: "Live glassmorphism, adaptive shading & preset previews",
+      messages: [
+        {
+          author: "frozenofcl",
+          tag: "CREATOR",
+          avatarClass: "av-1",
+          initial: "F",
+          time: "Today at 14:20",
+          accentAuthor: true,
+          text: "Welcome to Solunar — a standalone glassmorphic theme framework built for Vencord, Vesktop, and BetterDiscord with zero ClearVision CDN dependencies.",
+          embed: {
+            title: "Solunar Framework v1.0",
+            desc: "Switch any of the 10 presets above, toggle Dark / Darker / Midnight / Light shading, or open the Studio below to export your own .theme.css."
+          },
+          reactions: [
+            { emoji: "🌙", count: 24, active: true },
+            { emoji: "✨", count: 18, active: false }
+          ]
+        },
+        {
+          author: "luna.css",
+          tag: "",
+          avatarClass: "av-2",
+          initial: "L",
+          time: "Today at 14:22",
+          accentAuthor: false,
+          text: "Try clicking the Gradients or Popout chips in the preview bar — or type a message right here below!",
+          reactions: [{ emoji: "🎨", count: 9, active: false }]
+        }
+      ]
+    },
+    announcements: {
+      topic: "Framework releases, CDN updates & ecosystem repos",
+      messages: [
+        {
+          author: "frozenofcl",
+          tag: "CREATOR",
+          avatarClass: "av-1",
+          initial: "F",
+          time: "Yesterday at 19:05",
+          accentAuthor: true,
+          text: "All 10 presets, add-ons, and wallpapers are now cleanly organized under github.com/solunarofcl for fast jsDelivr Online Theme imports.",
+          embed: {
+            title: "Online Theme CDN Ready",
+            desc: "Paste any preset link from the gallery into Vencord Settings → Themes → Online Themes to stay automatically updated."
+          },
+          reactions: [{ emoji: "🚀", count: 31, active: true }]
+        }
+      ]
+    },
+    customization: {
+      topic: "Tweak --main-color, backdrop blur, shading percent & fonts",
+      messages: [
+        {
+          author: "nyx",
+          tag: "DEV",
+          avatarClass: "av-3",
+          initial: "N",
+          time: "Today at 11:40",
+          accentAuthor: true,
+          text: "Need custom server icon sizing or dual-stop gradient accents? Toggle both add-ons inside the Solunar Theme Studio below to preview and bundle their @import lines automatically.",
+          reactions: [{ emoji: "⚡", count: 14, active: false }]
+        }
+      ]
+    }
+  };
+
+  const POPOUT_PROFILES = {
+    frozenofcl: {
+      name: "frozenofcl",
+      handle: "@frozenofcl · Solunar Org",
+      initial: "F",
+      avatarClass: "av-1",
+      bio: "Creator of Solunar. Standalone glassmorphic Discord CSS framework & 10 curated atmospheric themes."
+    },
+    luna: {
+      name: "luna.css",
+      handle: "@luna · Preset Curator",
+      initial: "L",
+      avatarClass: "av-2",
+      bio: "Testing adaptive contrast curves across Starlit Bonsai, Nocturne Lily, and Lunar Dunes."
+    },
+    nyx: {
+      name: "nyx",
+      handle: "@nyx · Contributor",
+      initial: "N",
+      avatarClass: "av-3",
+      bio: "Maintaining Vencord plugin overrides and modular gradient add-on selectors."
+    },
+    aether: {
+      name: "aether",
+      handle: "@aether · Community",
+      initial: "A",
+      avatarClass: "av-4",
+      bio: "Running Cobalt Storm with 12px backdrop blur on Vesktop."
+    }
+  };
+
   const CYCLE_MS = 8500;
-  let activeIndex = 1; // Start on Starlit Bonsai for immediate color atmosphere
+  let activeIndex = 1; // Start on Starlit Bonsai
   let autoCycle = true;
   let cycleTimer = null;
   let activeLayer = "a";
+  let activeChannel = "showcase";
+  let activeTone = "all";
   let toastTimer = null;
 
+  // Studio State
+  const studio = {
+    presetId: "StarlitBonsai",
+    name: "Starlit Bonsai",
+    author: "frozenofcl",
+    importVencord: true,
+    importBD: false,
+    main: "#6b8ec4",
+    hover: "#4f70a6",
+    unread: "#8eb0e3",
+    bgUrl: "",
+    brightness: 0.95,
+    contrast: 1.06,
+    saturate: 1.1,
+    blur: 10,
+    shadingPct: 100,
+    font: '"gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif',
+    gradientsOn: false,
+    grad1: "#6b8ec4",
+    grad2: "#8b76fd",
+    gradDeg: 130,
+    serverSizeOn: false,
+    serverSize: 48
+  };
+
+  // DOM References
   const bgA = document.getElementById("bg-a");
   const bgB = document.getElementById("bg-b");
-  const scroller = document.getElementById("main-scroller");
-  const pages = Array.from(document.querySelectorAll("[data-page]"));
-  const navRefs = Array.from(document.querySelectorAll("[data-page-ref]"));
-  const swatchRow = document.getElementById("swatch-row");
-  const themeGrid = document.getElementById("theme-grid");
+  const siteFavicon = document.getElementById("site-favicon");
+  const metaThemeColor = document.getElementById("meta-theme-color");
+  const navThemeDot = document.getElementById("nav-theme-dot");
+  const navThemeName = document.getElementById("nav-theme-name");
   const cycleToggleBtn = document.getElementById("cycle-toggle");
+  const mobileCycleToggle = document.getElementById("mobile-cycle-toggle");
+  const mobileCycleState = document.getElementById("mobile-cycle-state");
   const themesCycleBtn = document.getElementById("themes-cycle-btn");
-  const currentDot = document.getElementById("current-theme-dot");
-  const currentName = document.getElementById("current-theme-name");
-  const homeThemeLabel = document.getElementById("home-active-theme");
-  const footerThemeLink = document.getElementById("footer-theme-link");
+  const heroCopyCdnBtn = document.getElementById("hero-copy-cdn");
+  const heroCopyName = document.getElementById("hero-copy-name");
+  const presetDock = document.getElementById("preset-dock");
+  const previewThemeLabel = document.getElementById("preview-theme-label");
+  const discordApp = document.getElementById("discord-app");
+  const discordWallpaper = document.getElementById("discord-wallpaper");
+  const studioMiniDiscord = document.getElementById("studio-mini-discord");
+  const studioMiniBg = document.getElementById("studio-mini-bg");
+  const dcMessagesEl = document.getElementById("dc-messages");
+  const dcActiveChName = document.getElementById("dc-active-channel-name");
+  const dcActiveChTopic = document.getElementById("dc-active-channel-topic");
+  const dcPopout = document.getElementById("dc-user-popout");
+  const dcPopoutBanner = dcPopout ? dcPopout.querySelector(".dc-popout-banner") : null;
+  const previewGradBtn = document.getElementById("preview-gradients-toggle");
+  const previewPopoutBtn = document.getElementById("preview-popout-toggle");
+  const themeGrid = document.getElementById("theme-grid");
+  const moduleGrid = document.getElementById("module-grid");
+  const installCdnSample = document.getElementById("install-cdn-sample");
   const toastEl = document.getElementById("toast");
 
-  function hexToGlow(hex) {
+  // Studio Inputs
+  const stPreset = document.getElementById("st-preset");
+  const stName = document.getElementById("st-name");
+  const stAuthor = document.getElementById("st-author");
+  const stImpVc = document.getElementById("st-imp-vc");
+  const stImpBd = document.getElementById("st-imp-bd");
+  const stMainColor = document.getElementById("st-main-color");
+  const stMainHex = document.getElementById("st-main-hex");
+  const stHoverColor = document.getElementById("st-hover-color");
+  const stHoverHex = document.getElementById("st-hover-hex");
+  const stUnreadColor = document.getElementById("st-unread-color");
+  const stUnreadHex = document.getElementById("st-unread-hex");
+  const stBgUrl = document.getElementById("st-bg-url");
+  const stBrightness = document.getElementById("st-brightness");
+  const stContrast = document.getElementById("st-contrast");
+  const stSaturate = document.getElementById("st-saturate");
+  const stBlur = document.getElementById("st-blur");
+  const stShading = document.getElementById("st-shading");
+  const stFont = document.getElementById("st-font");
+  const stAddonGradients = document.getElementById("st-addon-gradients");
+  const stGradientsOpts = document.getElementById("st-gradients-opts");
+  const stGrad1 = document.getElementById("st-grad-1");
+  const stGrad1Hex = document.getElementById("st-grad-1-hex");
+  const stGrad2 = document.getElementById("st-grad-2");
+  const stGrad2Hex = document.getElementById("st-grad-2-hex");
+  const stGradDeg = document.getElementById("st-grad-deg");
+  const stAddonServerSize = document.getElementById("st-addon-serversize");
+  const stServerSizeOpts = document.getElementById("st-serversize-opts");
+  const stServerSize = document.getElementById("st-server-size");
+  const studioCodeOutput = document.getElementById("studio-code-output");
+  const studioFilename = document.getElementById("studio-filename");
+
+  function hexToRgba(hex, alpha) {
     const clean = hex.replace("#", "");
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return `rgba(107, 142, 196, ${alpha})`;
     const r = parseInt(clean.slice(0, 2), 16);
     const g = parseInt(clean.slice(2, 4), 16);
     const b = parseInt(clean.slice(4, 6), 16);
-    return `rgba(${r}, ${g}, ${b}, 0.42)`;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function contrastFg(hex) {
+    const clean = hex.replace("#", "");
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "#ffffff";
+    const r = parseInt(clean.slice(0, 2), 16) / 255;
+    const g = parseInt(clean.slice(2, 4), 16) / 255;
+    const b = parseInt(clean.slice(4, 6), 16) / 255;
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return lum > 0.48 ? "#090c14" : "#ffffff";
+  }
+
+  function normalizeHex(val) {
+    const trimmed = val.trim();
+    const withHash = trimmed.startsWith("#") ? trimmed : `#${trimmed}`;
+    return /^#[0-9a-fA-F]{6}$/.test(withHash) ? withHash.toLowerCase() : null;
+  }
+
+  function mixHex(hexA, hexB, weightB) {
+    const a = normalizeHex(hexA) || "#6b8ec4";
+    const b = normalizeHex(hexB) || "#ffffff";
+    const rA = parseInt(a.slice(1, 3), 16);
+    const gA = parseInt(a.slice(3, 5), 16);
+    const bA = parseInt(a.slice(5, 7), 16);
+    const rB = parseInt(b.slice(1, 3), 16);
+    const gB = parseInt(b.slice(3, 5), 16);
+    const bB = parseInt(b.slice(5, 7), 16);
+    const r = Math.round(rA * (1 - weightB) + rB * weightB);
+    const g = Math.round(gA * (1 - weightB) + gB * weightB);
+    const bl = Math.round(bA * (1 - weightB) + bB * weightB);
+    return `#${[r, g, bl].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+  }
+
+  function updateLogoTheme(accentHex) {
+    const base = normalizeHex(accentHex) || "#6b8ec4";
+    const deep = mixHex(base, "#020308", 0.92);
+    const bgMid = mixHex(base, "#040610", 0.8);
+    const bgEnd = mixHex(base, "#080c1c", 0.62);
+    const aura = mixHex(base, "#ffffff", 0.14);
+    const primary = mixHex(base, "#0a0e1a", 0.16);
+    const mid = base;
+    const bright = mixHex(base, "#ffffff", 0.34);
+    const ice = mixHex(base, "#ffffff", 0.78);
+
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--logo-deep", deep);
+    rootStyle.setProperty("--logo-bg-mid", bgMid);
+    rootStyle.setProperty("--logo-bg-end", bgEnd);
+    rootStyle.setProperty("--logo-aura", aura);
+    rootStyle.setProperty("--logo-primary", primary);
+    rootStyle.setProperty("--logo-mid", mid);
+    rootStyle.setProperty("--logo-bright", bright);
+    rootStyle.setProperty("--logo-ice", ice);
+
+    if (siteFavicon) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="b" x1="6%" y1="4%" x2="94%" y2="96%"><stop offset="0%" stop-color="${deep}"/><stop offset="45%" stop-color="${bgMid}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient><linearGradient id="m" x1="20%" y1="6%" x2="64%" y2="95%"><stop offset="0%" stop-color="${primary}"/><stop offset="55%" stop-color="${bright}"/><stop offset="100%" stop-color="${ice}"/></linearGradient><linearGradient id="s" x1="12%" y1="14%" x2="88%" y2="96%"><stop offset="0%" stop-color="${bright}"/><stop offset="50%" stop-color="${primary}"/><stop offset="100%" stop-color="${ice}"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#b)"/><g transform="translate(-32,544) scale(0.6)"><path d="M567-364.5Q630-328 702-308q-40 51-98 79.5T481-200q-117 0-198.5-81.5T201-480q0-65 28.5-123t79.5-98q20 72 56.5 135T453-452q51 51 114 87.5Z" fill="url(#m)"/><path d="M743-380q-20-5-39.5-11T665-405q8-18 11.5-36.5T680-480q0-83-58.5-141.5T480-680q-20 0-38.5 3.5T405-665q-8-19-13.5-38T381-742q24-9 49-13.5t51-4.5q117 0 198.5 81.5T761-480q0 26-4.5 51T743-380Z" fill="url(#s)"/></g></svg>`;
+      siteFavicon.setAttribute("href", `data:image/svg+xml,${encodeURIComponent(svg)}`);
+    }
+  }
+
+  function sanitizeBgUrl(url) {
+    const raw = url.trim();
+    if (!raw) return null;
+    try {
+      const parsed = new URL(raw, window.location.href);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return parsed.href.replace(/"/g, "%22");
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function showToast(msg) {
@@ -157,61 +552,19 @@
       }
       showToast(label || "Copied to clipboard");
     } catch {
-      showToast("Copy failed — copy manually from code block");
-    }
-  }
-
-  function applyTheme(index, immediate = false) {
-    activeIndex = (index + THEMES.length) % THEMES.length;
-    const t = THEMES[activeIndex];
-
-    const rootStyle = document.documentElement.style;
-    rootStyle.setProperty("--accent", t.accent);
-    rootStyle.setProperty("--accent-hover", t.accentHover);
-    rootStyle.setProperty("--accent-glow", hexToGlow(t.accent));
-
-    const nextBg = activeLayer === "a" ? bgB : bgA;
-    const prevBg = activeLayer === "a" ? bgA : bgB;
-
-    if (immediate) {
-      bgA.style.backgroundImage = `url("${t.image}")`;
-      bgA.classList.add("is-active");
-      bgB.classList.remove("is-active");
-      activeLayer = "a";
-    } else {
-      nextBg.style.backgroundImage = `url("${t.image}")`;
-      nextBg.classList.add("is-active");
-      prevBg.classList.remove("is-active");
-      activeLayer = activeLayer === "a" ? "b" : "a";
-    }
-
-    currentDot.style.background = t.swatch;
-    currentName.textContent = t.name;
-    if (homeThemeLabel) homeThemeLabel.textContent = t.name;
-    if (footerThemeLink) footerThemeLink.textContent = `Theme: ${t.name}`;
-
-    document.querySelectorAll(".swatch").forEach((el, idx) => {
-      el.classList.toggle("is-active", idx === activeIndex);
-    });
-
-    document.querySelectorAll(".theme-card").forEach((card, idx) => {
-      const active = idx === activeIndex;
-      card.classList.toggle("is-active", active);
-      const tag = card.querySelector(".theme-active-tag");
-      if (tag) tag.hidden = !active;
-    });
-
-    const installSample = document.getElementById("install-cdn-sample");
-    if (installSample) {
-      installSample.textContent = `${CDN_BASE}${t.file}`;
+      showToast("Copy failed — copy manually");
     }
   }
 
   function updateCycleUI() {
     cycleToggleBtn.setAttribute("aria-pressed", String(autoCycle));
-    cycleToggleBtn.textContent = autoCycle ? "Auto" : "Paused";
+    const label = cycleToggleBtn.querySelector(".cycle-label");
+    if (label) label.textContent = autoCycle ? "Auto" : "Paused";
     if (themesCycleBtn) {
       themesCycleBtn.textContent = `Auto-Cycle: ${autoCycle ? "On" : "Off"}`;
+    }
+    if (mobileCycleState) {
+      mobileCycleState.textContent = autoCycle ? "On" : "Off";
     }
   }
 
@@ -219,7 +572,7 @@
     clearInterval(cycleTimer);
     if (!autoCycle) return;
     cycleTimer = setInterval(() => {
-      applyTheme(activeIndex + 1);
+      applyPreset(activeIndex + 1);
     }, CYCLE_MS);
   }
 
@@ -233,67 +586,334 @@
     }
   }
 
-  function renderSwatches() {
-    swatchRow.innerHTML = "";
+  function applyAtmosphere(accent, hover, imageUrl, immediate = false) {
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--accent", accent);
+    rootStyle.setProperty("--accent-hover", hover);
+    rootStyle.setProperty("--accent-fg", contrastFg(accent));
+    rootStyle.setProperty("--accent-glow", hexToRgba(accent, 0.42));
+    rootStyle.setProperty("--accent-soft", hexToRgba(accent, 0.16));
+    if (metaThemeColor) metaThemeColor.setAttribute("content", accent);
+    updateLogoTheme(accent);
+
+    const resolvedBg = new URL(imageUrl, window.location.href).href;
+    const nextBg = activeLayer === "a" ? bgB : bgA;
+    const prevBg = activeLayer === "a" ? bgA : bgB;
+
+    if (immediate) {
+      bgA.style.backgroundImage = `url("${resolvedBg}")`;
+      bgA.classList.add("is-active");
+      bgB.classList.remove("is-active");
+      activeLayer = "a";
+    } else {
+      nextBg.style.backgroundImage = `url("${resolvedBg}")`;
+      nextBg.classList.add("is-active");
+      prevBg.classList.remove("is-active");
+      activeLayer = activeLayer === "a" ? "b" : "a";
+    }
+  }
+
+  function applyPreset(index, immediate = false) {
+    activeIndex = (index + THEMES.length) % THEMES.length;
+    const t = THEMES[activeIndex];
+
+    applyAtmosphere(t.uiAccent, t.uiHover, t.image, immediate);
+
+    if (navThemeDot) navThemeDot.style.background = t.uiAccent;
+    if (navThemeName) navThemeName.textContent = t.name;
+    if (heroCopyName) heroCopyName.textContent = t.name;
+    if (previewThemeLabel) previewThemeLabel.textContent = t.name;
+    if (installCdnSample) installCdnSample.textContent = `${CDN_THEMES_BASE}${t.file}`;
+
+    document.querySelectorAll(".dock-pill").forEach((pill, idx) => {
+      const isAct = idx === activeIndex;
+      pill.classList.toggle("is-active", isAct);
+      pill.setAttribute("aria-selected", String(isAct));
+    });
+
+    document.querySelectorAll(".theme-card").forEach((card, idx) => {
+      const isAct = idx === activeIndex;
+      card.classList.toggle("is-active", isAct);
+      const tag = card.querySelector(".theme-active-tag");
+      if (tag) tag.hidden = !isAct;
+    });
+
+    loadPresetIntoStudio(t);
+  }
+
+  function loadPresetIntoStudio(t) {
+    studio.presetId = t.id;
+    studio.name = t.name;
+    studio.main = t.main;
+    studio.hover = t.hover;
+    studio.unread = t.unread;
+    studio.bgUrl = "";
+    studio.brightness = t.brightness;
+    studio.contrast = t.contrast;
+    studio.saturate = t.saturate;
+    studio.blur = t.blur;
+    studio.shadingPct = 100;
+    studio.grad1 = t.uiAccent;
+    studio.grad2 = t.uiHover;
+
+    syncStudioInputs();
+    syncPreviewAndCode();
+  }
+
+  function syncStudioInputs() {
+    const preset = THEMES.find((x) => x.id === studio.presetId) || THEMES[1];
+    stPreset.value = studio.presetId;
+    stName.value = studio.name;
+    stAuthor.value = studio.author;
+
+    stImpVc.classList.toggle("is-on", studio.importVencord);
+    stImpVc.setAttribute("aria-pressed", String(studio.importVencord));
+    stImpBd.classList.toggle("is-on", studio.importBD);
+    stImpBd.setAttribute("aria-pressed", String(studio.importBD));
+
+    stMainColor.value = studio.main;
+    stMainHex.value = studio.main;
+    stHoverColor.value = studio.hover;
+    stHoverHex.value = studio.hover;
+    stUnreadColor.value = studio.unread;
+    stUnreadHex.value = studio.unread;
+
+    stBgUrl.value = studio.bgUrl;
+    stBgUrl.placeholder = `${ASSETS_IMG_BASE}${preset.imageName}`;
+
+    stBrightness.value = studio.brightness;
+    stContrast.value = studio.contrast;
+    stSaturate.value = studio.saturate;
+    stBlur.value = studio.blur;
+    stShading.value = studio.shadingPct;
+    stFont.value = studio.font;
+
+    stAddonGradients.checked = studio.gradientsOn;
+    stGradientsOpts.hidden = !studio.gradientsOn;
+    stGrad1.value = studio.grad1;
+    stGrad1Hex.value = studio.grad1;
+    stGrad2.value = studio.grad2;
+    stGrad2Hex.value = studio.grad2;
+    stGradDeg.value = studio.gradDeg;
+
+    stAddonServerSize.checked = studio.serverSizeOn;
+    stServerSizeOpts.hidden = !studio.serverSizeOn;
+    stServerSize.value = studio.serverSize;
+  }
+
+  function syncPreviewAndCode() {
+    const preset = THEMES.find((x) => x.id === studio.presetId) || THEMES[1];
+    const safeCustomUrl = sanitizeBgUrl(studio.bgUrl);
+    const previewImgUrl = safeCustomUrl || preset.image;
+    const resolvedPreviewImg = new URL(previewImgUrl, window.location.href).href;
+    const exportImgUrl = safeCustomUrl || `${ASSETS_IMG_BASE}${preset.imageName}`;
+
+    // Readout outputs
+    document.getElementById("out-brightness").textContent = Number(studio.brightness).toFixed(2);
+    document.getElementById("out-contrast").textContent = Number(studio.contrast).toFixed(2);
+    document.getElementById("out-saturate").textContent = Number(studio.saturate).toFixed(2);
+    document.getElementById("out-blur").textContent = `${studio.blur}px`;
+    document.getElementById("out-shading").textContent = `${studio.shadingPct}%`;
+    document.getElementById("out-grad-deg").textContent = `${studio.gradDeg}deg`;
+    document.getElementById("out-server-size").textContent = `${studio.serverSize}px`;
+
+    // Live CSS Variables on both Discord previews
+    const rootStyle = document.documentElement.style;
+    const displayAccent = studio.main.toLowerCase() === "#53565a" ? "#8f96a3" : studio.main;
+    rootStyle.setProperty("--pv-main", displayAccent);
+    rootStyle.setProperty("--pv-hover", studio.hover);
+    rootStyle.setProperty("--pv-main-fg", contrastFg(displayAccent));
+    rootStyle.setProperty("--pv-unread", studio.unread);
+    rootStyle.setProperty("--pv-bg-url", `url("${resolvedPreviewImg}")`);
+    if (discordWallpaper) discordWallpaper.style.backgroundImage = `url("${resolvedPreviewImg}")`;
+    if (studioMiniBg) studioMiniBg.style.backgroundImage = `url("${resolvedPreviewImg}")`;
+    if (dcPopoutBanner) dcPopoutBanner.style.backgroundImage = `url("${resolvedPreviewImg}")`;
+    updateLogoTheme(displayAccent);
+    rootStyle.setProperty(
+      "--pv-filter",
+      `brightness(${studio.brightness}) contrast(${studio.contrast}) saturate(${studio.saturate})`
+    );
+    rootStyle.setProperty("--pv-blur", `${studio.blur}px`);
+    rootStyle.setProperty("--pv-shading-factor", String(studio.shadingPct / 100));
+    rootStyle.setProperty("--pv-font", studio.font);
+    rootStyle.setProperty("--pv-server-size", `${studio.serverSizeOn ? Math.round(studio.serverSize * 0.88) : 42}px`);
+    rootStyle.setProperty("--pv-grad-1", studio.grad1);
+    rootStyle.setProperty("--pv-grad-2", studio.grad2);
+    rootStyle.setProperty("--pv-grad-deg", `${studio.gradDeg}deg`);
+
+    discordApp.classList.toggle("is-gradients", studio.gradientsOn);
+    studioMiniDiscord.classList.toggle("is-gradients", studio.gradientsOn);
+    if (previewGradBtn) previewGradBtn.setAttribute("aria-pressed", String(studio.gradientsOn));
+
+    // Generate clean ready-to-use Solunar .theme.css
+    const cleanName = studio.name.trim() || preset.name;
+    const cleanAuthor = studio.author.trim() || "frozenofcl";
+    const slug = cleanName.replace(/[^a-zA-Z0-9]+/g, "") || "SolunarCustom";
+    studioFilename.textContent = `${slug}.theme.css`;
+
+    const imports = [`@import url("${CDN_CORE_BASE}main.css");`];
+    if (studio.importVencord) imports.push(`@import url("${CDN_CORE_BASE}vencord.css");`);
+    if (studio.importBD) imports.push(`@import url("${CDN_CORE_BASE}betterdiscord.css");`);
+    if (studio.gradientsOn) imports.push(`@import url("${CDN_ADDONS_BASE}gradients.css");`);
+    if (studio.serverSizeOn) imports.push(`@import url("${CDN_ADDONS_BASE}serversize.css");`);
+
+    const addonVars = [];
+    if (studio.gradientsOn) {
+      addonVars.push(
+        ``,
+        `  /* Gradients Add-on */`,
+        `  --gradient-color1: ${studio.grad1};`,
+        `  --gradient-color2: ${studio.grad2};`,
+        `  --gradient-direction: ${studio.gradDeg}deg;`
+      );
+    }
+    if (studio.serverSizeOn) {
+      addonVars.push(
+        ``,
+        `  /* Server Size Add-on */`,
+        `  --server-size: ${studio.serverSize}px;`
+      );
+    }
+
+    const css = `/**
+ * @name Solunar — ${cleanName}
+ * @author ${cleanAuthor}
+ * @version 1.0.0
+ * @description Custom Solunar glassmorphic theme generated via Solunar Studio.
+ * @source https://github.com/solunarofcl/Solunar
+ */
+
+${imports.join("\n")}
+
+:root {
+  /* Palette */
+  --main-color: ${studio.main};
+  --hover-color: ${studio.hover};
+  --success-color: ${preset.success};
+  --danger-color: ${preset.danger};
+
+  /* Background */
+  --background-shading-percent: ${studio.shadingPct}%;
+  --background-image: url(${exportImgUrl});
+  --background-position: center;
+  --background-size: cover;
+  --background-attachment: fixed;
+  --background-filter: brightness(${studio.brightness}) contrast(${studio.contrast}) saturate(${studio.saturate});
+
+  /* User Popout / Modal */
+  --user-popout-image: var(--background-image);
+  --user-popout-position: var(--background-position);
+  --user-popout-size: var(--background-size);
+  --user-popout-attachment: var(--background-attachment);
+  --user-popout-filter: var(--background-filter);
+
+  --user-modal-image: var(--background-image);
+  --user-modal-position: var(--background-position);
+  --user-modal-size: var(--background-size);
+  --user-modal-attachment: var(--background-attachment);
+  --user-modal-filter: var(--background-filter);
+
+  /* Channels & Typography */
+  --channel-selected-bg: ${hexToRgba(studio.main, 0.28)};
+  --channel-unread: ${studio.unread};
+  --channel-unread-hover: ${studio.unread};
+  --focus-color: var(--main-color);
+  --main-font: ${studio.font};
+  --code-font: Consolas, "gg mono", monospace;
+  --home-icon: ${DEFAULT_HOME_ICON};
+  --home-size: cover;${addonVars.join("\n")}
+}
+
+/* Glass Blur Depth */
+[class*="sidebar_"][class*="settings"],
+[class*="sidebarRegion_"],
+[class*="layers_"] [class*="sidebar_"],
+[class*="contentRegion_"] {
+  backdrop-filter: blur(${studio.blur}px);
+  -webkit-backdrop-filter: blur(${studio.blur}px);
+}`;
+
+    studioCodeOutput.textContent = css;
+  }
+
+  function renderDock() {
+    presetDock.innerHTML = "";
     THEMES.forEach((t, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "swatch";
-      btn.style.backgroundColor = t.swatch;
-      btn.title = t.name;
-      btn.setAttribute("aria-label", `Preview ${t.name}`);
+      btn.className = "dock-pill";
+      btn.setAttribute("role", "tab");
+      btn.style.setProperty("--pill-accent", t.uiAccent);
+      btn.style.setProperty("--pill-swatch", t.uiAccent);
+      btn.innerHTML = `<span class="dock-swatch" aria-hidden="true"></span><span>${t.name}</span>`;
       btn.addEventListener("click", () => {
         setAutoCycle(false);
-        applyTheme(idx);
+        applyPreset(idx);
       });
-      swatchRow.appendChild(btn);
+      presetDock.appendChild(btn);
     });
   }
 
-  function renderThemeCards() {
+  function renderThemeGallery() {
     themeGrid.innerHTML = "";
     THEMES.forEach((t, idx) => {
-      const cdnUrl = `${CDN_BASE}${t.file}`;
+      const cdnUrl = `${CDN_THEMES_BASE}${t.file}`;
       const card = document.createElement("article");
       card.className = "theme-card";
-      card.style.setProperty("--card-accent", t.accent);
-      card.style.setProperty("--card-swatch", t.swatch);
+      card.dataset.tone = t.tone;
+      card.style.setProperty("--card-accent", t.uiAccent);
+      card.style.setProperty("--card-swatch", t.uiAccent);
+      card.style.setProperty("--card-fg", contrastFg(t.uiAccent));
 
       card.innerHTML = `
         <div class="theme-thumb" role="button" tabindex="0" aria-label="Preview ${t.name} live">
           <img src="${t.image}" alt="${t.name} wallpaper" loading="lazy" />
-          <span class="theme-badge"><span class="theme-badge-dot"></span>${t.swatch}</span>
+          <div class="theme-thumb-overlay"></div>
+          <span class="theme-active-tag" hidden>Active</span>
+          <span class="theme-badge"><span class="theme-badge-dot"></span>${t.main}</span>
         </div>
         <div class="theme-body">
-          <div class="theme-name-row">
-            <h2 class="theme-title">${t.name}</h2>
-            <span class="theme-active-tag" hidden>Active</span>
+          <div class="theme-title-row">
+            <h3 class="theme-title">${t.name}</h3>
+            <div class="theme-dna" aria-label="Palette swatches">
+              <span class="dna-dot" style="background:${t.main}" title="Main: ${t.main}"></span>
+              <span class="dna-dot" style="background:${t.hover}" title="Hover: ${t.hover}"></span>
+              <span class="dna-dot" style="background:${t.unread}" title="Unread: ${t.unread}"></span>
+              <span class="dna-dot" style="background:${t.success}" title="Success: ${t.success}"></span>
+            </div>
           </div>
           <p class="theme-desc">${t.desc}</p>
           <div class="theme-actions">
-            <button type="button" class="btn btn-sm btn-preview">Preview Live</button>
-            <button type="button" class="btn btn-sm btn-secondary btn-copy-cdn">Copy CDN</button>
-            <a class="btn btn-sm btn-ghost" href="themes/${t.file}" download="${t.file}">Download</a>
+            <button type="button" class="btn btn-sm btn-card-preview">Preview</button>
+            <button type="button" class="btn btn-sm btn-glass btn-customize">Customize</button>
+            <button type="button" class="btn btn-sm btn-ghost btn-copy-cdn" title="Copy Vencord Online Theme URL">Copy CDN</button>
+            <a class="btn btn-sm btn-ghost" href="themes/${t.file}" download="${t.file}" title="Download ${t.file}" aria-label="Download ${t.file}">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
           </div>
         </div>
       `;
 
-      const selectTheme = () => {
+      const selectAndScroll = (targetId) => {
         setAutoCycle(false);
-        applyTheme(idx);
+        applyPreset(idx);
         showToast(`Previewing ${t.name}`);
+        if (targetId) {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+        }
       };
 
       const thumb = card.querySelector(".theme-thumb");
-      thumb.addEventListener("click", selectTheme);
+      thumb.addEventListener("click", () => selectAndScroll("preview"));
       thumb.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          selectTheme();
+          selectAndScroll("preview");
         }
       });
 
-      card.querySelector(".btn-preview").addEventListener("click", selectTheme);
+      card.querySelector(".btn-card-preview").addEventListener("click", () => selectAndScroll("preview"));
+      card.querySelector(".btn-customize").addEventListener("click", () => selectAndScroll("studio"));
       card.querySelector(".btn-copy-cdn").addEventListener("click", () => {
         copyText(cdnUrl, `Copied ${t.name} CDN URL`);
       });
@@ -302,73 +922,430 @@
     });
   }
 
-  function showPage(pageId, pushHash = true) {
-    const valid = pages.some((p) => p.dataset.page === pageId);
-    const target = valid ? pageId : "home";
+  function renderModules() {
+    moduleGrid.innerHTML = "";
+    MODULES.forEach((m) => {
+      const tile = document.createElement("div");
+      tile.className = "module-tile";
+      tile.innerHTML = `
+        <div>
+          <div class="module-name">${m.name}</div>
+          <div class="module-desc">${m.desc}</div>
+        </div>
+        <div class="module-btns">
+          <button type="button" class="btn btn-sm btn-ghost btn-mod-copy">Copy CDN</button>
+          <a class="btn btn-sm btn-glass" href="${m.localHref}" download>Download</a>
+        </div>
+      `;
+      tile.querySelector(".btn-mod-copy").addEventListener("click", () => {
+        copyText(m.cdnUrl, `Copied ${m.name} CDN URL`);
+      });
+      moduleGrid.appendChild(tile);
+    });
+  }
 
-    pages.forEach((p) => {
-      p.classList.toggle("is-active", p.dataset.page === target);
+  function renderStudioPresetOptions() {
+    stPreset.innerHTML = "";
+    THEMES.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = t.name;
+      stPreset.appendChild(opt);
+    });
+  }
+
+  function renderChannelMessages(channelId) {
+    const ch = CHANNELS[channelId] || CHANNELS.showcase;
+    dcActiveChName.textContent = channelId;
+    dcActiveChTopic.textContent = ch.topic;
+
+    dcMessagesEl.innerHTML = "";
+    ch.messages.forEach((m) => {
+      const msgEl = document.createElement("div");
+      msgEl.className = "dc-msg";
+
+      const embedHtml = m.embed
+        ? `<div class="dc-embed">
+            <div class="dc-embed-title">${escapeHtml(m.embed.title)}</div>
+            <p class="dc-embed-desc">${escapeHtml(m.embed.desc)}</p>
+          </div>`
+        : "";
+
+      const reactionsHtml =
+        m.reactions && m.reactions.length
+          ? `<div class="dc-reactions">${m.reactions
+              .map(
+                (r, rIdx) =>
+                  `<button type="button" class="dc-react-pill${r.active ? " is-active" : ""}" data-react-idx="${rIdx}">${r.emoji} <span>${r.count}</span></button>`
+              )
+              .join("")}</div>`
+          : "";
+
+      msgEl.innerHTML = `
+        <div class="dc-avatar ${m.avatarClass}"><span>${escapeHtml(m.initial)}</span></div>
+        <div class="dc-msg-body">
+          <div class="dc-msg-head">
+            <span class="dc-msg-author${m.accentAuthor ? " is-accent" : ""}">${escapeHtml(m.author)}</span>
+            ${m.tag ? `<span class="dc-msg-tag">${escapeHtml(m.tag)}</span>` : ""}
+            <span class="dc-msg-time">${escapeHtml(m.time)}</span>
+          </div>
+          <p class="dc-msg-text">${escapeHtml(m.text)}</p>
+          ${embedHtml}
+          ${reactionsHtml}
+        </div>
+      `;
+
+      msgEl.querySelectorAll(".dc-react-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const rIdx = Number(pill.dataset.reactIdx);
+          const target = m.reactions[rIdx];
+          if (!target) return;
+          target.active = !target.active;
+          target.count += target.active ? 1 : -1;
+          renderChannelMessages(channelId);
+        });
+      });
+
+      dcMessagesEl.appendChild(msgEl);
+    });
+    dcMessagesEl.scrollTop = dcMessagesEl.scrollHeight;
+  }
+
+  function showPopout(userKey) {
+    const profile = POPOUT_PROFILES[userKey] || POPOUT_PROFILES.frozenofcl;
+    document.getElementById("popout-display-name").textContent = profile.name;
+    document.getElementById("popout-handle").textContent = profile.handle;
+    document.getElementById("popout-bio").textContent = profile.bio;
+    const popAv = dcPopout.querySelector(".dc-avatar-lg");
+    popAv.className = `dc-avatar dc-avatar-lg ${profile.avatarClass}`;
+    popAv.querySelector("span").textContent = profile.initial;
+    dcPopout.hidden = false;
+    previewPopoutBtn.setAttribute("aria-pressed", "true");
+  }
+
+  function hidePopout() {
+    dcPopout.hidden = true;
+    previewPopoutBtn.setAttribute("aria-pressed", "false");
+  }
+
+  function filterThemes(tone) {
+    activeTone = tone;
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.classList.toggle("is-active", pill.dataset.tone === tone);
+    });
+    document.querySelectorAll(".theme-card").forEach((card) => {
+      card.hidden = tone !== "all" && card.dataset.tone !== tone;
+    });
+  }
+
+  // Wire Color Picker + Hex Sync
+  function bindColorPair(pickerEl, hexEl, stateKey) {
+    pickerEl.addEventListener("input", () => {
+      setAutoCycle(false);
+      studio[stateKey] = pickerEl.value;
+      hexEl.value = pickerEl.value;
+      syncPreviewAndCode();
+    });
+    hexEl.addEventListener("input", () => {
+      const valid = normalizeHex(hexEl.value);
+      if (valid) {
+        setAutoCycle(false);
+        studio[stateKey] = valid;
+        pickerEl.value = valid;
+        syncPreviewAndCode();
+      }
+    });
+  }
+
+  function initEvents() {
+    // Nav Prev / Next / Auto Cycle
+    document.getElementById("prev-theme").addEventListener("click", () => {
+      setAutoCycle(false);
+      applyPreset(activeIndex - 1);
     });
 
-    navRefs.forEach((ref) => {
-      ref.setAttribute("data-selected", String(ref.dataset.pageRef === target));
+    document.getElementById("next-theme").addEventListener("click", () => {
+      setAutoCycle(false);
+      applyPreset(activeIndex + 1);
     });
 
-    if (pushHash && window.location.hash !== `#${target}`) {
-      window.location.hash = `#${target}`;
+    cycleToggleBtn.addEventListener("click", () => setAutoCycle(!autoCycle));
+    if (mobileCycleToggle) {
+      mobileCycleToggle.addEventListener("click", () => setAutoCycle(!autoCycle));
+    }
+    if (themesCycleBtn) {
+      themesCycleBtn.addEventListener("click", () => setAutoCycle(!autoCycle));
     }
 
-    scroller.scrollTop = 0;
-  }
-
-  function handleHashChange() {
-    const h = window.location.hash.replace(/^#/, "").trim();
-    showPage(h || "home", false);
-  }
-
-  document.querySelectorAll("[data-page-ref], [data-nav]").forEach((el) => {
-    el.addEventListener("click", (e) => {
-      const target = el.dataset.pageRef || el.dataset.nav;
-      if (target) {
-        e.preventDefault();
-        showPage(target, true);
-      }
+    heroCopyCdnBtn.addEventListener("click", () => {
+      const t = THEMES[activeIndex];
+      copyText(`${CDN_THEMES_BASE}${t.file}`, `Copied ${t.name} CDN URL`);
     });
-  });
 
-  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetEl = document.getElementById(btn.dataset.copyTarget);
-      if (targetEl) {
-        copyText(targetEl.textContent.trim(), "Copied to clipboard");
-      }
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    mobileMenuBtn.addEventListener("click", () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
     });
-  });
+    mobileNav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        mobileNav.hidden = true;
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
 
-  cycleToggleBtn.addEventListener("click", () => setAutoCycle(!autoCycle));
-  if (themesCycleBtn) {
-    themesCycleBtn.addEventListener("click", () => setAutoCycle(!autoCycle));
+    // Discord Mockup Toolbar
+    document.querySelectorAll("[data-shade-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-shade-mode]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        discordApp.dataset.shade = btn.dataset.shadeMode;
+      });
+    });
+
+    previewGradBtn.addEventListener("click", () => {
+      setAutoCycle(false);
+      studio.gradientsOn = !studio.gradientsOn;
+      stAddonGradients.checked = studio.gradientsOn;
+      stGradientsOpts.hidden = !studio.gradientsOn;
+      syncPreviewAndCode();
+    });
+
+    previewPopoutBtn.addEventListener("click", () => {
+      if (dcPopout.hidden) showPopout("frozenofcl");
+      else hidePopout();
+    });
+
+    document.getElementById("dc-popout-close").addEventListener("click", hidePopout);
+
+    document.querySelectorAll("[data-popout-user]").forEach((btn) => {
+      btn.addEventListener("click", () => showPopout(btn.dataset.popoutUser));
+    });
+
+    // Discord Mockup Channels & Composer
+    document.querySelectorAll("[data-dc-channel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chId = btn.dataset.dcChannel;
+        activeChannel = chId;
+        document.querySelectorAll("[data-dc-channel]").forEach((c) => c.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        btn.classList.remove("is-unread");
+        const dot = btn.querySelector(".dc-unread-dot");
+        if (dot) dot.remove();
+        document.getElementById("dc-composer-input").placeholder = `Try typing a message in #${chId}...`;
+        renderChannelMessages(chId);
+      });
+    });
+
+    document.getElementById("dc-composer-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("dc-composer-input");
+      const text = input.value.trim();
+      if (!text) return;
+      CHANNELS[activeChannel].messages.push({
+        author: "You",
+        tag: "PREVIEW",
+        avatarClass: "av-2",
+        initial: "Y",
+        time: "Just now",
+        accentAuthor: false,
+        text,
+        reactions: []
+      });
+      input.value = "";
+      renderChannelMessages(activeChannel);
+    });
+
+    document.getElementById("dc-mic-btn").addEventListener("click", (e) => {
+      const pressed = e.currentTarget.getAttribute("aria-pressed") === "true";
+      e.currentTarget.setAttribute("aria-pressed", String(!pressed));
+    });
+
+    document.getElementById("dc-deaf-btn").addEventListener("click", (e) => {
+      const pressed = e.currentTarget.getAttribute("aria-pressed") === "true";
+      e.currentTarget.setAttribute("aria-pressed", String(!pressed));
+    });
+
+    document.getElementById("dc-studio-jump").addEventListener("click", () => {
+      document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Tone Filter Pills
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => filterThemes(pill.dataset.tone));
+    });
+
+    // Studio Controls
+    stPreset.addEventListener("change", () => {
+      setAutoCycle(false);
+      const idx = THEMES.findIndex((t) => t.id === stPreset.value);
+      if (idx >= 0) applyPreset(idx);
+    });
+
+    stName.addEventListener("input", () => {
+      setAutoCycle(false);
+      studio.name = stName.value;
+      syncPreviewAndCode();
+    });
+
+    stAuthor.addEventListener("input", () => {
+      setAutoCycle(false);
+      studio.author = stAuthor.value;
+      syncPreviewAndCode();
+    });
+
+    stImpVc.addEventListener("click", () => {
+      setAutoCycle(false);
+      studio.importVencord = !studio.importVencord;
+      stImpVc.classList.toggle("is-on", studio.importVencord);
+      stImpVc.setAttribute("aria-pressed", String(studio.importVencord));
+      syncPreviewAndCode();
+    });
+
+    stImpBd.addEventListener("click", () => {
+      setAutoCycle(false);
+      studio.importBD = !studio.importBD;
+      stImpBd.classList.toggle("is-on", studio.importBD);
+      stImpBd.setAttribute("aria-pressed", String(studio.importBD));
+      syncPreviewAndCode();
+    });
+
+    bindColorPair(stMainColor, stMainHex, "main");
+    bindColorPair(stHoverColor, stHoverHex, "hover");
+    bindColorPair(stUnreadColor, stUnreadHex, "unread");
+    bindColorPair(stGrad1, stGrad1Hex, "grad1");
+    bindColorPair(stGrad2, stGrad2Hex, "grad2");
+
+    stBgUrl.addEventListener("input", () => {
+      setAutoCycle(false);
+      studio.bgUrl = stBgUrl.value;
+      syncPreviewAndCode();
+    });
+
+    [
+      [stBrightness, "brightness"],
+      [stContrast, "contrast"],
+      [stSaturate, "saturate"],
+      [stBlur, "blur"],
+      [stShading, "shadingPct"],
+      [stGradDeg, "gradDeg"],
+      [stServerSize, "serverSize"]
+    ].forEach(([el, key]) => {
+      el.addEventListener("input", () => {
+        setAutoCycle(false);
+        studio[key] = Number(el.value);
+        syncPreviewAndCode();
+      });
+    });
+
+    stFont.addEventListener("change", () => {
+      setAutoCycle(false);
+      studio.font = stFont.value;
+      syncPreviewAndCode();
+    });
+
+    stAddonGradients.addEventListener("change", () => {
+      setAutoCycle(false);
+      studio.gradientsOn = stAddonGradients.checked;
+      stGradientsOpts.hidden = !studio.gradientsOn;
+      syncPreviewAndCode();
+    });
+
+    stAddonServerSize.addEventListener("change", () => {
+      setAutoCycle(false);
+      studio.serverSizeOn = stAddonServerSize.checked;
+      stServerSizeOpts.hidden = !studio.serverSizeOn;
+      syncPreviewAndCode();
+    });
+
+    document.getElementById("studio-reset-btn").addEventListener("click", () => {
+      const t = THEMES[activeIndex];
+      studio.author = "frozenofcl";
+      studio.importVencord = true;
+      studio.importBD = false;
+      studio.font = '"gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif';
+      studio.gradientsOn = false;
+      studio.serverSizeOn = false;
+      studio.gradDeg = 130;
+      studio.serverSize = 48;
+      loadPresetIntoStudio(t);
+      showToast(`Reset Studio to ${t.name}`);
+    });
+
+    document.getElementById("studio-copy-css").addEventListener("click", () => {
+      copyText(studioCodeOutput.textContent, "Copied custom Solunar CSS");
+    });
+
+    document.getElementById("studio-download-css").addEventListener("click", () => {
+      const blob = new Blob([studioCodeOutput.textContent], { type: "text/css;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = studioFilename.textContent;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${studioFilename.textContent}`);
+    });
+
+    // Install Tabs
+    document.querySelectorAll("[data-install-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.installTab;
+        document.querySelectorAll("[data-install-tab]").forEach((t) => {
+          const isAct = t.dataset.installTab === target;
+          t.classList.toggle("is-active", isAct);
+          t.setAttribute("aria-selected", String(isAct));
+        });
+        document.querySelectorAll("[data-install-panel]").forEach((panel) => {
+          const match = panel.dataset.installPanel === target;
+          panel.hidden = !match;
+          panel.classList.toggle("is-active", match);
+        });
+      });
+    });
+
+    // Copy Codeblocks
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetEl = document.getElementById(btn.dataset.copyTarget);
+        if (targetEl) copyText(targetEl.textContent.trim(), "Copied to clipboard");
+      });
+    });
+
+    // Scroll-Spy for Floating Nav
+    const navLinks = Array.from(document.querySelectorAll(".nav-link[data-nav-link]"));
+    const sections = Array.from(document.querySelectorAll("[data-section]"));
+    if ("IntersectionObserver" in window && sections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.dataset.section;
+              navLinks.forEach((link) => {
+                link.classList.toggle("is-active", link.dataset.navLink === id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
   }
-
-  document.getElementById("prev-theme").addEventListener("click", () => {
-    setAutoCycle(false);
-    applyTheme(activeIndex - 1);
-  });
-
-  document.getElementById("next-theme").addEventListener("click", () => {
-    setAutoCycle(false);
-    applyTheme(activeIndex + 1);
-  });
-
-  window.addEventListener("hashchange", handleHashChange);
 
   // Initialize
-  renderSwatches();
-  renderThemeCards();
-  applyTheme(activeIndex, true);
+  renderDock();
+  renderThemeGallery();
+  renderModules();
+  renderStudioPresetOptions();
+  renderChannelMessages(activeChannel);
+  initEvents();
+  applyPreset(activeIndex, true);
   updateCycleUI();
   startCycle();
-
-  const initialHash = window.location.hash.replace(/^#/, "").trim();
-  showPage(initialHash || "home", !initialHash);
 })();
